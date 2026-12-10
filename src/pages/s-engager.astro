@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import EnteteDePage from '../components/EnteteDePage.astro';
+import Formulaire from '../components/Formulaire.astro';
+---
+<Base titre="S'engager auprès de GEDUS" description="Partager une compétence, proposer du bénévolat ou du matériel, être orienté vers une bourse d'études : s'engager avec GEDUS Networks Sénégal.">
+  <EnteteDePage titre="S'engager auprès de GEDUS" surtitre="Participer à titre individuel" chapo="Une compétence, du temps ou un équipement peuvent être utiles à une équipe locale. Présentez ce que vous proposez afin que GEDUS puisse examiner à quel besoin cela correspond." />
+  <section class="bloc" style="padding-top:1rem"><div class="wrap">
+    <div class="trio">
+      <div><h3>Partager une compétence</h3><p>Formation, traduction, lecture d'un devis ou suivi d'un projet. Décrivez votre expérience et dites si vous pouvez intervenir sur place ou à distance.</p></div>
+      <div><h3>Proposer du bénévolat</h3><p>Précisez la commune ou la région, vos disponibilités et le type de mission qui vous conviendrait.</p></div>
+      <div><h3>Proposer du matériel</h3><p>Indiquez l'usage, l'état, la quantité et le lieu de disponibilité du matériel. Le service bénéficiaire pourra vérifier la compatibilité et les frais d'entretien avant l'envoi.</p></div>
+    </div>
+  </div></section>
+  <section class="bloc sable"><div class="wrap deux">
+    <div>
+      <h2>Présenter votre contribution</h2>
+      <p>Si vous représentez une association, une entreprise ou une fondation, utilisez le <a href="/devenir-partenaire/">parcours des partenaires</a>.</p>
+      <p>Étudiants : GEDUS peut organiser une permanence d'orientation vers les bourses d'études. Chaque étudiant dépose sa propre demande.</p>
+    </div>
+    <Formulaire nom="engagement" bouton="Proposer mon aide">
+      <label for="a">Nom et prénom</label><input id="a" name="nom" required />
+      <label for="b">Je souhaite</label>
+      <select id="b" name="type" required><option value="">Sélectionner</option><option>Partager une compétence</option><option>Être bénévole</option><option>Proposer du matériel</option><option>Faire un stage</option><option>Être orienté vers une bourse</option></select>
+      <label for="c3">Message</label><textarea id="c3" name="message" required></textarea>
+      <label for="d">E-mail ou téléphone</label><input id="d" name="contact" required />
+    </Formulaire>
+  </div></section>
+</Base>

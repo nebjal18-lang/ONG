@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import EnteteDePage from '../../components/EnteteDePage.astro';
+import CarteProjet from '../../components/CarteProjet.astro';
+import { PROJETS } from '../../data/projets';
+import { SECTEURS } from '../../data/secteurs';
+const utilises = SECTEURS.filter((s) => PROJETS.some((p) => p.secteur === s.slug));
+---
+<Base titre="Projets" description="Les projets de GEDUS Networks Sénégal : pistes à étudier, projets en préparation, en cours et terminés.">
+  <EnteteDePage titre="Les projets à l'étude" surtitre="Portefeuille de projets" chapo="Trois propositions à examiner avec les communes. Chaque fiche précise le besoin à vérifier, le rôle des partenaires et le résultat qui permettrait de juger le projet." />
+  <section class="bloc" style="padding-top:2rem"><div class="wrap">
+    <div class="puces" role="group" aria-label="Filtrer par secteur">
+      <button type="button" aria-pressed="true" data-filtre="">Tous les projets</button>
+      {utilises.map((s) => <button type="button" aria-pressed="false" data-filtre={s.slug}>{s.court}</button>)}
+    </div>
+    <div class="grille n3" id="liste-projets">{PROJETS.map((p) => <CarteProjet p={p} />)}</div>
+  </div></section>
+  <section class="bloc nuit"><div class="wrap deux"><div><h2>Un besoin dans une autre commune ?</h2><p>Une école, un groupement ou une mairie peut préparer une proposition à partir de ses observations.</p></div><div style="align-self:center"><a class="bouton" href="/proposer-un-besoin/">Préparer une fiche <span aria-hidden="true">↗</span></a></div></div></section>
+</Base>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-filtre]');
+  const cartes = document.querySelectorAll<HTMLElement>('#liste-projets [data-secteur]');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    cartes.forEach((c) => { c.style.display = !b.dataset.filtre || c.dataset.secteur === b.dataset.filtre ? '' : 'none'; });
+  }));
+</script>

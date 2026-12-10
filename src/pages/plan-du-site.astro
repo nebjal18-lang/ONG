@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import EnteteDePage from '../components/EnteteDePage.astro';
+import { SECTEURS } from '../data/secteurs';
+import { PROJETS } from '../data/projets';
+---
+<Base titre="Plan du site" description="Toutes les pages du site GEDUS Networks Sénégal.">
+  <EnteteDePage titre="Plan du site" />
+  <section class="bloc"><div class="wrap prose">
+    <ul class="liste-coches">
+      <li><a href="/">Accueil</a></li>
+      <li><a href="/a-propos/">À propos</a> : <a href="/a-propos/equipe-gouvernance/">Équipe et gouvernance</a>, <a href="/a-propos/methode/">Notre méthode</a></li>
+      <li><a href="/secteurs/">Secteurs</a> : {SECTEURS.map((s, i) => <><a href={`/secteurs/${s.slug}/`}>{s.court}</a>{i < SECTEURS.length - 1 ? ', ' : ''}</>)}</li>
+      <li><a href="/projets/">Projets</a> : {PROJETS.map((p, i) => <><a href={`/projets/${p.slug}/`}>{p.titre}</a>{i < PROJETS.length - 1 ? ', ' : ''}</>)}</li>
+      <li><a href="/reseau-gedus/">Le réseau GEDUS</a></li>
+      <li><a href="/proposer-un-besoin/">Proposer un besoin local</a> : <a href="/proposer-un-besoin/service-public/">Besoin de service public</a></li>
+      <li><a href="/devenir-partenaire/">Devenir partenaire</a></li>
+      <li><a href="/transparence/">Transparence</a></li>
+      <li><a href="/journal/">Journal</a> : <a href="/journal/decrire-un-besoin-de-service-public/">Décrire un besoin de service public</a></li>
+      <li><a href="/s-engager/">S'engager</a></li>
+      <li><a href="/faq/">Questions fréquentes</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      <li><a href="/mentions-legales/">Mentions légales et confidentialité</a></li>
+    </ul>
+  </div></section>
+</Base>

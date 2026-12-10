@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import EnteteDePage from '../../components/EnteteDePage.astro';
+import { SITE } from '../../data/site';
+import { HISTOIRE, AGREMENT } from '../../data/dossier';
+---
+<Base titre="À propos de GEDUS Networks Sénégal" description="Qui est GEDUS Networks Sénégal : une ONG membre du réseau Global Education US Networks, agréée au Sénégal, active en santé, éducation, droits, environnement et économie locale.">
+  <EnteteDePage titre="À propos de nous" surtitre="GEDUS Sénégal" photo="/images/photos/a-propos.jpg" alt="Une femme prend la parole lors d'une réunion de village">
+    <p class="chapo"><span class="surtitre" style="margin:0 0 .4rem">Notre mission</span><br />Aider les communautés du Sénégal à améliorer leurs conditions de vie. Avec elles, nous voulons préciser les besoins, réunir les compétences et chercher les moyens de réaliser les projets qu'elles choisissent.</p>
+    <a class="bouton bleu" href="/a-propos/methode/">Voir comment se construit un projet <span aria-hidden="true">↗</span></a>
+  </EnteteDePage>
+
+  <section class="bloc sable">
+    <div class="wrap deux">
+      <div>
+        <span class="surtitre">Notre vision</span>
+        <p class="vision">Un Sénégal où le lieu de résidence ne décide ni de l'accès aux soins et à l'éducation, ni de la possibilité de vivre de son travail et de faire entendre sa voix.</p>
+      </div>
+      <div class="valeurs">
+        <h2>Nos valeurs</h2>
+        <div><h3>Écoute</h3><p>Partir de ce que les habitants vivent déjà, de ce qu'ils ont essayé et de ce qu'ils souhaitent changer.</p></div>
+        <div><h3>Décision partagée</h3><p>Associer les personnes qui utiliseront un service au choix du lieu, à son organisation et à son entretien.</p></div>
+        <div><h3>Transparence</h3><p>Dire ce qui est à l'étude, préciser les responsabilités et rendre compte de l'usage des fonds confiés.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <div class="wrap deux">
+      <div class="prose">
+        <span class="surtitre">Le réseau</span>
+        <h2>Une ONG sénégalaise dans un réseau international</h2>
+        <p>GEDUS Networks (Global Education US Networks) a été fondé par Daniel Kouaho, défenseur des droits humains. Le réseau est présent en Côte d'Ivoire, en Guinée, au Sénégal, au Cameroun, au Burundi, au Niger et au Bénin, et a été accrédité auprès des Nations unies à New York le 22 janvier 2025.</p>
+        <p>GEDUS Networks Sénégal en est la section sénégalaise, agréée par arrêté du ministre de l'Intérieur le {AGREMENT.date}, avec un bureau local et un siège à Dakar. <a href="/transparence/">Voir les pièces</a>.</p>
+      </div>
+      <div>
+        <h3>Nos objectifs</h3>
+        <ul class="liste-coches">
+          <li>Améliorer les capacités des citoyens en santé, éducation et environnement</li>
+          <li>Agir pour le développement des femmes et des jeunes</li>
+          <li>Lancer des activités génératrices de revenus pour les personnes vulnérables</li>
+          <li>Lutter contre la pauvreté et mener des actions humanitaires</li>
+        </ul>
+        <h3 style="margin-top:1.5rem">Nos moyens d'action</h3>
+        <ul class="liste-coches">
+          <li>Sensibilisation, conférences, séminaires et ateliers</li>
+          <li>Accompagnement et coaching</li>
+          <li>Mobilisation et coordination de fonds</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc sable">
+    <div class="wrap">
+      <span class="surtitre">Notre parcours</span>
+      <h2>De New York à Dakar : les dates qui comptent</h2>
+      <ol class="frise" data-stagger>
+        {HISTOIRE.map((h) => (
+          <li><span class="pastille" aria-hidden="true">●</span><div><span class="date">{h.date}</span><h3>{h.titre}</h3><p>{h.texte}</p></div></li>
+        ))}
+      </ol>
+      <p class="note">Sources : dossier d'agrément (août 2023), arrêté du 25 octobre 2023 et site officiel du réseau.</p>
+    </div>
+  </section>
+  <section class="bloc" style="padding-top:0">
+    <div class="wrap">
+      <a class="lignes" href="/a-propos/equipe-gouvernance/" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;text-decoration:none;border-top:1px solid var(--bordure);padding:1.5rem 0">
+        <span><span style="font-family:var(--serif);font-size:1.6rem;color:var(--bleu-nuit);display:block">Équipe et gouvernance</span><span style="color:var(--texte)">Comprendre le rôle de la section Sénégal et savoir à qui adresser une proposition.</span></span>
+        <span class="lien-fleche">Ouvrir →</span>
+      </a>
+    </div>
+  </section>
+</Base>

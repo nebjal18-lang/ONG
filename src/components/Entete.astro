@@ -1,0 +1,55 @@
+---
+import { SECTEURS } from '../data/secteurs';
+const { chemin } = Astro.props;
+const liens = [
+  { href: '/', label: 'Accueil' },
+  { href: '/a-propos/', label: 'À propos' },
+  { href: '/secteurs/', label: 'Secteurs' },
+  { href: '/projets/', label: 'Projets' },
+  { href: '/reseau-gedus/', label: 'Réseau' },
+  { href: '/journal/', label: 'Journal' },
+  { href: '/transparence/', label: 'Transparence' },
+  { href: '/contact/', label: 'Contact' },
+];
+const actif = (h: string) => (h === '/' ? chemin === '/' : chemin.startsWith(h));
+---
+<header class="entete">
+  <div class="wrap">
+    <a class="marque" href="/" aria-label="GEDUS Networks Sénégal, accueil">
+      <picture>
+        <source srcset="/images/logo-gedus-400.webp" type="image/webp" />
+        <img src="/images/logo-gedus-400.jpg" alt="Logo GEDUS Networks : arbre sortant d'un livre ouvert" width="64" height="53" />
+      </picture>
+      <span><span class="nom">GEDUS Networks</span><small>Sénégal</small></span>
+    </a>
+    <nav class="menu" aria-label="Navigation principale">
+      {liens.map((l) => <a href={l.href} aria-current={actif(l.href) ? 'page' : undefined}>{l.label}</a>)}
+      <a class="bouton" href="/devenir-partenaire/">Devenir partenaire <span aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu-mobile" id="burger">Menu ☰</button>
+  </div>
+  <nav class="menu-mobile" id="menu-mobile" aria-label="Navigation mobile">
+    <a href="/">Accueil</a>
+    <a href="/a-propos/">À propos</a>
+    <a href="/secteurs/">Nos secteurs</a>
+    <div class="sous">
+      {SECTEURS.map((s) => <a href={`/secteurs/${s.slug}/`}>{s.court}</a>)}
+    </div>
+    <a href="/projets/">Projets</a>
+    <a href="/reseau-gedus/">Le réseau GEDUS</a>
+    <a href="/journal/">Journal</a>
+    <a href="/transparence/">Transparence</a>
+    <a href="/contact/">Contact</a>
+    <a href="/proposer-un-besoin/">Proposer un besoin local</a>
+    <a class="bouton" href="/devenir-partenaire/">Devenir partenaire <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<script>
+  const b = document.getElementById('burger');
+  const m = document.getElementById('menu-mobile');
+  b?.addEventListener('click', () => {
+    const o = m!.classList.toggle('ouvert');
+    b.setAttribute('aria-expanded', String(o));
+    b.textContent = o ? 'Fermer ✕' : 'Menu ☰';
+  });
+</script>

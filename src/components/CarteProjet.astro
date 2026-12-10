@@ -1,0 +1,12 @@
+---
+const { p, secteur } = Astro.props;
+---
+<a class="carte-photo blanche" href={`/projets/${p.slug}/`} data-secteur={p.secteur}>
+  <div class="img"><img src={p.photo} alt="" loading="lazy" width="556" height="300" /></div>
+  <div class="corps">
+    <span class="etiquette">{p.statut}</span>
+    <h3>{p.court}</h3>
+    <p>{p.resume}</p>
+    <span class="lien">Examiner la fiche →</span>
+  </div>
+</a>

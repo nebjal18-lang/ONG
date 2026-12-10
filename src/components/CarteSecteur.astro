@@ -1,0 +1,7 @@
+---
+const { s } = Astro.props;
+---
+<a class="carte-photo" href={`/secteurs/${s.slug}/`} style={`--teinte:${s.tint}`}>
+  <div class="img"><img src={s.photo} alt="" loading="lazy" width="556" height="349" /><span class="rond" aria-hidden="true">↗</span></div>
+  <div class="corps"><h3>{s.court}</h3><p>{s.resume}</p></div>
+</a>

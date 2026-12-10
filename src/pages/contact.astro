@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Fil from '../components/Fil.astro';
+import Formulaire from '../components/Formulaire.astro';
+import { SITE, telHref } from '../data/site';
+---
+<Base titre="Contact" description="Contacter GEDUS Networks Sénégal : le président Paul Ndeb Basse et le secrétaire général Younouss Yade.">
+  <div class="entete-page"><div class="wrap">
+    <Fil items={[{ label: 'Contacter GEDUS' }]} />
+    <div class="split">
+      <div>
+        <span class="surtitre">Prendre contact</span>
+        <h1>Contacter GEDUS</h1>
+        <p class="chapo">Une question sur l'ONG, une demande de document ou une proposition individuelle ? Appelez l'un des deux contacts ou préparez un message.</p>
+        {SITE.contacts.map((c) => <div class="contact-carte"><strong>{c.nom}</strong><br />{c.fonction}<a class="tel" href={telHref(c.tel)}>{c.tel}</a></div>)}
+        {SITE.email && <p>E-mail : <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>}
+        <div class="a-reunir">
+          <h2>Pour orienter votre demande</h2>
+          <ul><li>Indiquez le projet ou le document recherché</li><li>Précisez la période ou la commune si elle est connue</li><li>Pour un suivi, rappelez l'objet de votre premier échange</li></ul>
+          <a class="lien-fleche" href="/projets/">Explorer les projets →</a>
+        </div>
+      </div>
+      <Formulaire nom="contact" bouton="Envoyer mon message">
+        <h2 style="font-size:1.7rem">Message à l'équipe</h2>
+        <div class="deux-champs">
+          <div><label for="n3">Votre nom</label><input id="n3" name="nom" required autocomplete="name" placeholder="Nom ou organisation" /></div>
+          <div><label for="c4">E-mail ou téléphone</label><input id="c4" name="contact" required /></div>
+        </div>
+        <label for="objet">Objet</label>
+        <select id="objet" name="objet" required><option value="">Sélectionner</option><option>Question sur l'ONG</option><option>Demande de document</option><option>Proposition individuelle</option><option>Autre</option></select>
+        <label for="m3">Votre message</label><textarea id="m3" name="message" required placeholder="Précisez votre question"></textarea>
+      </Formulaire>
+    </div>
+  </div></div>
+</Base>

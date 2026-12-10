@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import EnteteDePage from '../../components/EnteteDePage.astro';
+import CarteSecteur from '../../components/CarteSecteur.astro';
+import { SECTEURS } from '../../data/secteurs';
+---
+<Base titre="Nos secteurs d'intervention" description="Les cinq secteurs de GEDUS Networks Sénégal : santé communautaire, éducation et formation, droits humains et paix, développement durable, développement économique et social.">
+  <EnteteDePage titre="Nos cinq secteurs" surtitre="Domaines d'intervention" chapo="Chaque secteur présente les questions à poser sur le terrain, les personnes à associer et un résultat concret à suivre." />
+  <section class="bloc" style="padding-top:2rem"><div class="wrap"><div class="grille n5">{SECTEURS.map((s) => <CarteSecteur s={s} />)}</div></div></section>
+</Base>

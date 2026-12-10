@@ -1,0 +1,18 @@
+---
+import Fil from './Fil.astro';
+const { titre, surtitre, chapo, fil = [], photo, alt = '', teinte } = Astro.props;
+---
+<div class={`entete-page${teinte ? ' teinte' : ''}`} style={teinte ? `background:${teinte}` : undefined}>
+  <div class="wrap">
+    <Fil items={[...fil, { label: titre }]} />
+    <div class={photo ? 'en-tete-photo' : undefined}>
+      <div>
+        {surtitre && <span class="surtitre">{surtitre}</span>}
+        <h1>{titre}</h1>
+        {chapo && <p class="chapo">{chapo}</p>}
+        <slot />
+      </div>
+      {photo && <img src={photo} alt={alt} width="565" height="350" />}
+    </div>
+  </div>
+</div>

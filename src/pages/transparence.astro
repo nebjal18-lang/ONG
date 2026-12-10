@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import EnteteDePage from '../components/EnteteDePage.astro';
+import Formulaire from '../components/Formulaire.astro';
+import { SITE } from '../data/site';
+import { AGREMENT, STATUT_FISCAL, FINANCEMENT, BUREAU_FONCTIONS } from '../data/dossier';
+const groupes = [...new Set(BUREAU_FONCTIONS.map((b) => b.groupe))];
+---
+<Base titre="Transparence" description="Arrêté d'agrément du 25 octobre 2023, statut fiscal du siège, gouvernance, financement annoncé, rapports et comptes de GEDUS Networks Sénégal.">
+  <EnteteDePage titre="Transparence" surtitre="Espace documentaire" chapo="Vous examinez une collaboration avec GEDUS ? Voici les pièces publiées, et celles qu'il faut demander." />
+
+  <section class="bloc" style="padding-top:1rem"><div class="wrap">
+    <div class="sceau" data-stagger>
+      <div class="sceau-carte"><span class="ico" aria-hidden="true">🏛️</span><strong>Agréée par l'État</strong><span>Arrêté du Ministère de l'Intérieur, {AGREMENT.date}</span></div>
+      <div class="sceau-carte"><span class="ico" aria-hidden="true">🇺🇸</span><strong>Siège reconnu aux États-Unis</strong><span>Organisme exonéré 501(c)(3) depuis le 30 juin 2009</span></div>
+      <div class="sceau-carte"><span class="ico" aria-hidden="true">🌍</span><strong>Réseau de sept pays</strong><span>Accréditation à New York annoncée le 22 janvier 2025</span></div>
+    </div>
+  </div></section>
+
+  <section class="bloc sable"><div class="wrap">
+    <span class="surtitre">Pièce 1</span>
+    <h2>Agrément au Sénégal</h2>
+    <div class="split">
+      <div>
+        <dl class="lignes def">
+          <div><dt>Nature</dt><dd>{AGREMENT.nature}</dd></div>
+          <div><dt>Autorité</dt><dd>{AGREMENT.autorite}</dd></div>
+          <div><dt>Date</dt><dd>{AGREMENT.date}</dd></div>
+          <div><dt>Organisation agréée</dt><dd>« {AGREMENT.denomination} »</dd></div>
+          <div><dt>Siège</dt><dd>{AGREMENT.siege}</dd></div>
+          <div><dt>Domaines autorisés</dt><dd>{AGREMENT.domaines.join(' ; ')}.</dd></div>
+          <div><dt>Base légale</dt><dd>Le {AGREMENT.decret}. Avis de la {AGREMENT.commission}.</dd></div>
+        </dl>
+      </div>
+      <a class="piece-image" href={AGREMENT.copie} target="_blank" rel="noopener">
+        <img src={AGREMENT.copie} alt="Arrêté du ministre de l'Intérieur du 25 octobre 2023 portant agrément de Global Education US Networks (GEDUS NETWORKS)" loading="lazy" width="1100" height="1555" />
+        <span>Voir l'arrêté en grand ↗</span>
+      </a>
+    </div>
+  </div></section>
+
+  <section class="bloc"><div class="wrap">
+    <span class="surtitre">Pièce 2</span>
+    <h2>Statut fiscal du siège du réseau</h2>
+    <div class="split">
+      <div>
+        <p>{STATUT_FISCAL.texte}</p>
+        <p class="note">Ce statut concerne le siège américain. L'agrément sénégalais est la pièce qui fonde l'action de la section sénégalaise.</p>
+      </div>
+      <a class="piece-image" href={STATUT_FISCAL.copie} target="_blank" rel="noopener">
+        <img src={STATUT_FISCAL.copie} alt="Lettre de l'administration fiscale américaine du 18 décembre 2009 reconnaissant l'exonération de Global Education US Networks" loading="lazy" width="1000" height="1414" />
+        <span>Voir la lettre en grand ↗</span>
+      </a>
+    </div>
+  </div></section>
+
+  <section class="bloc sable"><div class="wrap">
+    <span class="surtitre">Pièce 3</span>
+    <h2>Gouvernance et signature</h2>
+    <p class="chapo">Les statuts du réseau prévoient une organisation à but non lucratif : aucune partie du bénéfice net ne profite aux administrateurs ni aux dirigeants. En cas de dissolution, les actifs vont à des organismes caritatifs, éducatifs ou scientifiques.</p>
+    <div class="split" style="margin-top:2rem">
+      <div>
+        <h3>Bureau local</h3>
+        <p>Le bureau local déclaré en février 2022 compte douze membres, plus deux commissaires aux comptes (un titulaire, un adjoint).</p>
+        <div class="fonctions" data-stagger>
+          {groupes.map((g) => (
+            <div><strong>{g}</strong><span>{BUREAU_FONCTIONS.filter((b) => b.groupe === g).map((b) => b.fonction).join(' · ')}</span></div>
+          ))}
+          <div><strong>Commissariat aux comptes</strong><span>Commissaire aux comptes · Commissaire aux comptes adjoint</span></div>
+        </div>
+      </div>
+      <div class="encart cadre">
+        <h3>Contacts actuels</h3>
+        <ul class="liste-coches">{SITE.contacts.map((c) => <li>{c.nom}, {c.fonction.replace(' de GEDUS Networks Sénégal', '')}</li>)}</ul>
+        <p>La liste nominative actuelle du bureau est publiée sur la page <a href="/a-propos/equipe-gouvernance/">Équipe et gouvernance</a>. Une délégation ou un justificatif de fonction peut être demandé ci-dessous.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="bloc"><div class="wrap split">
+    <div>
+      <span class="surtitre">Pièce 4</span>
+      <h2>Financement annoncé</h2>
+      <p>{FINANCEMENT.texte}</p>
+      <p class="note">Cet accord décrit un engagement du siège. Les comptes réels et les montants utilisés par projet seront publiés avec les rapports d'activité.</p>
+    </div>
+    <div>
+      <span class="surtitre">Pièce 5</span>
+      <h2>Rapports d'activité et comptes</h2>
+      <p>Aucun rapport d'activité ni état financier de la section sénégalaise n'est encore publié sur ce site. Indiquez le projet, l'exercice et le type de pièce souhaités : l'équipe précisera ce qui existe et ce qu'elle peut communiquer.</p>
+    </div>
+  </div></section>
+
+  <section class="bloc sable"><div class="wrap deux">
+    <div>
+      <h2>Demander une pièce</h2>
+      <p>Précisez votre organisme, l'usage prévu et l'échéance éventuelle de votre dossier.</p>
+    </div>
+    <Formulaire nom="demande-piece" bouton="Écrire à GEDUS pour un document">
+      <label for="o">Organisme</label><input id="o" name="organisme" required />
+      <label for="p">Pièce souhaitée</label>
+      <select id="p" name="piece" required><option value="">Sélectionner</option><option>Copie de l'agrément</option><option>Statuts</option><option>Justificatif de fonction ou délégation</option><option>Rapport d'activité</option><option>États financiers</option><option>Autre</option></select>
+      <label for="u">Usage prévu et échéance</label><textarea id="u" name="usage" required></textarea>
+      <label for="c2">E-mail ou téléphone</label><input id="c2" name="contact" required />
+    </Formulaire>
+  </div></section>
+</Base>

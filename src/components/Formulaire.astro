@@ -1,0 +1,18 @@
+---
+import { SITE } from '../data/site';
+// Envoi via Formspree (compatible Vercel, site statique).
+// Définir PUBLIC_FORM_ENDPOINT dans Vercel : https://formspree.io/f/XXXXXXXX
+const { nom, bouton = 'Envoyer' } = Astro.props;
+const action = SITE.formEndpoint || '/merci/';
+---
+<form class="formulaire" name={nom} method="POST" action={action}>
+  <input type="hidden" name="_subject" value={`GEDUS Sénégal : formulaire ${nom}`} />
+  <input type="hidden" name="formulaire" value={nom} />
+  <p class="pot" aria-hidden="true"><label>Ne pas remplir <input name="_gotcha" tabindex="-1" autocomplete="off" /></label></p>
+  <slot />
+  <label class="consentement">
+    <input type="checkbox" name="consentement" required />
+    <span>J'accepte que GEDUS Networks Sénégal utilise ces informations pour répondre à ma demande, comme décrit dans les <a href="/mentions-legales/">mentions légales et la politique de confidentialité</a>.</span>
+  </label>
+  <button class="bouton bleu" type="submit">{bouton}</button>
+</form>

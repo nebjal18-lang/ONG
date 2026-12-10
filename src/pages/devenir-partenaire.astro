@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Fil from '../components/Fil.astro';
+import Formulaire from '../components/Formulaire.astro';
+import { SECTEURS } from '../data/secteurs';
+---
+<Base titre="Devenir partenaire" description="Fondations, institutions, ONG et entreprises : proposer un partenariat à GEDUS Networks Sénégal.">
+  <div class="entete-page"><div class="wrap">
+    <Fil items={[{ label: 'Devenir partenaire' }]} />
+    <div class="split">
+      <div>
+        <span class="surtitre">Pour les organisations</span>
+        <h1>Devenir partenaire</h1>
+        <p class="chapo">Une institution, une entreprise, une fondation ou une association peut proposer une expertise, un équipement ou un financement sur un projet identifié.</p>
+        <div class="a-reunir">
+          <h2>Avant de vous engager</h2>
+          <ul>
+            <li>Choisir le dossier ou le secteur qui vous intéresse</li>
+            <li>Préciser votre contribution et sa durée</li>
+            <li>Identifier les documents dont vous avez besoin</li>
+          </ul>
+          <a class="lien-fleche" href="/transparence/">Consulter les pièces institutionnelles →</a>
+        </div>
+      </div>
+      <Formulaire nom="partenariat" bouton="Envoyer ma proposition">
+        <h2 style="font-size:1.7rem">Proposition de partenariat</h2>
+        <div class="deux-champs">
+          <div><label for="org">Organisation</label><input id="org" name="organisation" required placeholder="Nom de la structure" /></div>
+          <div><label for="type">Type de contribution</label><select id="type" name="type" required><option value="">Sélectionner</option><option>Financement</option><option>Consortium</option><option>Expertise technique</option><option>Équipement</option><option>Mécénat d'entreprise</option></select></div>
+        </div>
+        <label for="dossier">Dossier ou secteur</label>
+        <select id="dossier" name="dossier"><option value="">Sélectionner</option>{SECTEURS.map((s) => <option>{s.titre}</option>)}</select>
+        <label for="msg">Contribution proposée</label><textarea id="msg" name="message" required placeholder="Ressources, compétences ou durée de l'appui"></textarea>
+        <div class="deux-champs"><div><label for="n">Votre nom</label><input id="n" name="nom" required /></div><div><label for="c">E-mail ou téléphone</label><input id="c" name="contact" required /></div></div>
+      </Formulaire>
+    </div>
+  </div></div>
+</Base>

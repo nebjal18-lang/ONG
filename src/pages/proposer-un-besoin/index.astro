@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Fil from '../../components/Fil.astro';
+import Formulaire from '../../components/Formulaire.astro';
+import { SECTEURS } from '../../data/secteurs';
+---
+<Base titre="Proposer un besoin local" description="Communes et associations : décrivez un besoin local à GEDUS Networks Sénégal avec une fiche de besoin.">
+  <div class="entete-page"><div class="wrap">
+    <Fil items={[{ label: 'Proposer un besoin local' }]} />
+    <div class="split">
+      <div>
+        <span class="surtitre">Pour les communes et associations</span>
+        <h1>Proposer un besoin local</h1>
+        <p class="chapo">Préparer la première fiche avec les personnes qui connaissent le terrain. Une observation datée est déjà un point de départ.</p>
+        <div class="a-reunir">
+          <h2>À réunir avant un premier échange</h2>
+          <ul>
+            <li>Le service ou le lieu concerné</li>
+            <li>Ce qui a déjà été essayé et ce qui reste à résoudre</li>
+            <li>L'organisation locale prête à participer</li>
+          </ul>
+          <p style="font-size:.95rem">Vous représentez un service de l'État ? <a href="/proposer-un-besoin/service-public/">Utilisez le formulaire pour un besoin de service public</a>.</p>
+        </div>
+      </div>
+      <Formulaire nom="besoin-local" bouton="Envoyer ma fiche">
+        <h2 style="font-size:1.7rem">Fiche de besoin</h2>
+        <div class="deux-champs">
+          <div><label for="commune">Commune ou territoire</label><input id="commune" name="commune" required placeholder="Commune, village ou quartier" /></div>
+          <div><label for="structure">Structure locale</label><input id="structure" name="structure" required placeholder="Mairie, association, groupement…" /></div>
+        </div>
+        <label for="secteur">Secteur</label>
+        <select id="secteur" name="secteur" required><option value="">Sélectionner</option>{SECTEURS.map((s) => <option>{s.titre}</option>)}</select>
+        <label for="besoin">Besoin observé</label>
+        <textarea id="besoin" name="besoin" required placeholder="Qui rencontre quelle difficulté, et où ?"></textarea>
+        <div class="deux-champs">
+          <div><label for="nom">Votre nom</label><input id="nom" name="nom" required autocomplete="name" /></div>
+          <div><label for="tel">Téléphone ou e-mail</label><input id="tel" name="contact" required /></div>
+        </div>
+      </Formulaire>
+    </div>
+  </div></div>
+</Base>

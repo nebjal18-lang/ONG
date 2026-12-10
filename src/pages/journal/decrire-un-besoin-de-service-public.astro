@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Fil from '../../components/Fil.astro';
+const article = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Décrire un besoin de service public', inLanguage: 'fr', author: { '@type': 'Organization', name: 'GEDUS Networks Sénégal' }, publisher: { '@type': 'Organization', name: 'GEDUS Networks Sénégal' } };
+---
+<Base titre="Décrire un besoin de service public" description="« Notre commune a besoin d'eau » ouvre la discussion. Pour préparer un dossier, il faut préciser où, quand, pour qui et avec quelles conséquences." json={[article]} type="article">
+  <div class="entete-page"><div class="wrap">
+    <Fil items={[{ label: 'Journal', href: '/journal/' }, { label: 'Note pratique' }]} />
+    <span class="surtitre">Note pratique · Vie des communes</span>
+    <h1>Décrire un besoin de service public</h1>
+    <p class="chapo">« Notre commune a besoin d'eau » ouvre la discussion. Pour préparer un dossier, il faut préciser où, quand, pour qui et avec quelles conséquences.</p>
+  </div></div>
+  <section class="bloc"><div class="wrap article-corps">
+    <div class="lignes">
+      <div><h3>Commencer par un lieu et un usage</h3><p>Nommez le village et le service concerné. Pour un point d'eau, décrivez qui vient s'y approvisionner, à quelles heures et ce qui se passe lorsque le service s'interrompt.</p></div>
+      <div><h3>Documenter une situation ordinaire</h3><p>Choisissez une période et notez les jours de fonctionnement, le temps de déplacement ou les dépenses de remplacement. Conservez la date, la méthode et l'origine des chiffres.</p></div>
+      <div><h3>Écouter celles et ceux qui s'en occupent</h3><p>Demandez aux habitants quelles solutions ils utilisent déjà. Le comité de gestion peut expliquer où trouver une pièce de rechange, qui intervient et comment l'entretien est financé.</p></div>
+    </div>
+    <div class="encart" style="--teinte:#F1E8D6">
+      <h2 style="font-size:2rem">À réunir avant le premier échange</h2>
+      <ul class="liste-coches"><li>Le nom de la commune et du service</li><li>Une observation datée et sa source</li><li>Le point de vue des usagers</li><li>Un interlocuteur technique à associer</li></ul>
+      <a class="bouton bleu" href="/proposer-un-besoin/">Décrire un besoin local <span aria-hidden="true">↗</span></a>
+    </div>
+  </div></section>
+</Base>

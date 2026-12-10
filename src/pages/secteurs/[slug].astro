@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import EnteteDePage from '../../components/EnteteDePage.astro';
+import { SECTEURS } from '../../data/secteurs';
+import { PROJETS } from '../../data/projets';
+import { PREVU } from '../../data/dossier';
+export function getStaticPaths() { return SECTEURS.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
+const { s } = Astro.props;
+const projets = PROJETS.filter((p) => p.secteur === s.slug);
+const prevu = PREVU[s.slug] ?? [];
+---
+<Base titre={s.titre} description={`${s.accroche} ${s.resume}`}>
+  <EnteteDePage titre={s.court} surtitre="Domaine d'intervention" fil={[{ label: 'Secteurs', href: '/secteurs/' }]} chapo={s.accroche} photo={s.photo} alt="" teinte={s.tint} />
+  <section class="bloc">
+    <div class="wrap deux large">
+      <div>
+        <h2>Axes de travail</h2>
+        <p class="chapo">{s.resume}</p>
+        <div class="lignes">{s.domaines.map((d) => <div><h3 style="font-size:1.3rem">{d}</h3></div>)}</div>
+        {prevu.length > 0 && (<>
+          <h2 style="margin-top:2.5rem">Activités inscrites au dossier d'agrément</h2>
+          <p class="note" style="margin-top:0">Ces activités figurent au programme présenté à l'État en 2023. Elles sont prévues, pas encore réalisées.</p>
+          <ul class="prevu" data-stagger>{prevu.map((x) => <li>{x}</li>)}</ul>
+        </>)}
+        <h2 style="margin-top:2.5rem">Partenaires concernés</h2>
+        <ul class="liste-coches">{s.partenaires.map((d) => <li>{d}</li>)}</ul>
+      </div>
+      <div>
+        {projets.map((p) => (
+          <div class="encart" style={`--teinte:${s.tint}`}>
+            <span class="etiquette">{p.statut}</span>
+            <h3 style="margin-top:.7rem">{p.titre}.</h3>
+            <p><strong>À vérifier</strong><br />{p.besoin}</p>
+            <a class="bouton bleu" href={`/projets/${p.slug}/`}>Examiner la fiche <span aria-hidden="true">↗</span></a>
+          </div>
+        ))}
+        <div class="encart cadre" style="margin-top:1.2rem">
+          <h3>La question à poser localement</h3>
+          <p>{s.question}</p>
+          <a class="lien-fleche" href="/proposer-un-besoin/">Présenter un besoin local →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

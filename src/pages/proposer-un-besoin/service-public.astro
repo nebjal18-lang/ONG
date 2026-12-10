@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Fil from '../../components/Fil.astro';
+import Formulaire from '../../components/Formulaire.astro';
+---
+<Base titre="Décrire un besoin de service public" description="Services de l'État et collectivités : précisez le service, le signataire et l'engagement que vous êtes prêt à documenter.">
+  <div class="entete-page"><div class="wrap">
+    <Fil items={[{ label: 'Proposer un besoin local', href: '/proposer-un-besoin/' }, { label: 'Service public' }]} />
+    <div class="split">
+      <div>
+        <span class="surtitre">Pour les services de l'État</span>
+        <h1>Décrire un besoin de service public</h1>
+        <p class="chapo">Précisez le service, le signataire et l'engagement que votre service est prêt à documenter.</p>
+        <div class="a-reunir">
+          <h2>Engagements possibles</h2>
+          <ul><li>Données</li><li>Site ou terrain</li><li>Personnel</li><li>Entretien</li><li>Cofinancement</li></ul>
+          <a class="lien-fleche" href="/journal/decrire-un-besoin-de-service-public/">Lire la note pratique →</a>
+        </div>
+      </div>
+      <Formulaire nom="service-public" bouton="Envoyer">
+        <h2 style="font-size:1.7rem">Fiche de service public</h2>
+        <label for="service">Service concerné</label><input id="service" name="service" required />
+        <label for="signataire">Signataire (nom et fonction)</label><input id="signataire" name="signataire" required />
+        <label for="engagement">Engagement que le service est prêt à documenter</label>
+        <select id="engagement" name="engagement" required><option value="">Sélectionner</option><option>Données</option><option>Site ou terrain</option><option>Personnel</option><option>Entretien</option><option>Cofinancement</option></select>
+        <label for="besoin">Besoin de service public</label><textarea id="besoin" name="besoin" required></textarea>
+        <label for="contact">Téléphone ou e-mail</label><input id="contact" name="contact" required />
+      </Formulaire>
+    </div>
+  </div></div>
+</Base>

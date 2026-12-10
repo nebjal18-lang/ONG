@@ -1,0 +1,36 @@
+---
+import { SITE, telHref } from '../data/site';
+import { SECTEURS } from '../data/secteurs';
+---
+<footer class="pied">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <span class="logo-pied"><img src="/images/logo-gedus-400.jpg" alt="Logo GEDUS Networks" width="90" height="75" loading="lazy" /></span>
+        <p><strong>GEDUS Networks Sénégal</strong><br />Section sénégalaise du réseau <a href={SITE.siteReseau} rel="noopener">Global Education US Networks</a>.</p>
+      </div>
+      <div>
+        <h2>Contacts</h2>
+        <ul>
+          {SITE.contacts.map((c) => (
+            <li>{c.nom}, {c.fonction.replace(' de GEDUS Networks Sénégal', '')}<br /><a href={telHref(c.tel)}>{c.tel}</a></li>
+          ))}
+          {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+        </ul>
+      </div>
+      <div>
+        <h2>Le site</h2>
+        <ul>
+          {SECTEURS.map((s) => <li><a href={`/secteurs/${s.slug}/`}>{s.court}</a></li>)}
+          <li><a href="/reseau-gedus/">Le réseau GEDUS</a></li>
+          <li><a href="/s-engager/">S'engager</a></li>
+          <li><a href="/a-propos/methode/">Notre méthode</a></li>
+          <li><a href="/faq/">Questions fréquentes</a></li>
+          <li><a href="/plan-du-site/">Plan du site</a></li>
+          <li><a href="/mentions-legales/">Mentions légales et confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bas">© {new Date().getFullYear()} GEDUS Networks Sénégal. Tous droits réservés.</div>
+  </div>
+</footer>

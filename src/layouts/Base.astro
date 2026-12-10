@@ -1,0 +1,127 @@
+---
+import '../styles/global.css';
+import Entete from '../components/Entete.astro';
+import Pied from '../components/Pied.astro';
+import { SITE } from '../data/site';
+import { EST_PRODUCTION, GOOGLE_VERIF, BING_VERIF } from '../data/env';
+
+interface Props { titre: string; description?: string; json?: object[]; noindex?: boolean; type?: string }
+const { titre, description = SITE.description, json = [], noindex = false, type = 'website' } = Astro.props;
+const chemin = Astro.url.pathname;
+const canon = new URL(chemin, SITE.url).toString();
+const titreComplet = chemin === '/' ? `${SITE.nom} : ONG au Sénégal, santé, éducation, environnement` : `${titre} | ${SITE.nom}`;
+const image = new URL('/images/logo-gedus-400.jpg', SITE.url).toString();
+
+const ong = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  '@id': SITE.url + '/#ong',
+  name: SITE.nom,
+  alternateName: ['GEDUS Sénégal', 'Global Education US Networks Sénégal'],
+  url: SITE.url + '/',
+  logo: image,
+  description: SITE.description,
+  legalName: 'Global Education US Networks (GEDUS NETWORKS)',
+  email: SITE.email,
+  address: { '@type': 'PostalAddress', streetAddress: 'Immeuble 4C, Central Park', addressLocality: 'Dakar', addressCountry: 'SN' },
+  location: { '@type': 'Place', name: 'Siège de GEDUS Networks Sénégal', address: { '@type': 'PostalAddress', streetAddress: 'Immeuble 4C, Central Park, en face de la SENELEC', addressLocality: 'Dakar', addressCountry: 'SN' } },
+  hasCredential: { '@type': 'EducationalOccupationalCredential', name: "Agrément en qualité d'ONG, arrêté du ministre de l'Intérieur du 25 octobre 2023", credentialCategory: 'Agrément' },
+  knowsAbout: ['santé communautaire', 'éducation', 'droits humains', 'développement durable', 'développement économique et social'],
+  areaServed: { '@type': 'Country', name: 'Sénégal' },
+  inLanguage: 'fr',
+  parentOrganization: { '@type': 'Organization', name: 'GEDUS Networks (Global Education US Networks Inc.)', url: SITE.siteReseau },
+  contactPoint: SITE.contacts.map((c) => ({
+    '@type': 'ContactPoint',
+    name: c.nom,
+    contactType: c.fonction,
+    telephone: c.tel,
+    availableLanguage: ['fr'],
+    areaServed: 'SN',
+  })),
+  sameAs: [SITE.siteReseau],
+};
+const siteWeb = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE.url + '/#site', url: SITE.url + '/', name: SITE.nom, inLanguage: 'fr', publisher: { '@id': SITE.url + '/#ong' } };
+const graphe = [ong, siteWeb, ...json];
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canon} />
+    {(noindex || !EST_PRODUCTION) && <meta name="robots" content="noindex, nofollow" />}
+    {GOOGLE_VERIF && <meta name="google-site-verification" content={GOOGLE_VERIF} />}
+    {BING_VERIF && <meta name="msvalidate.01" content={BING_VERIF} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#021373" />
+    <meta property="og:site_name" content={SITE.nom} />
+    <meta property="og:locale" content="fr_SN" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={titreComplet} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canon} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {graphe.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}
+  </head>
+  <body>
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <div id="progres" aria-hidden="true"></div>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <Entete chemin={chemin} />
+    <main id="contenu"><slot /></main>
+    <Pied />
+    <script>
+      const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const barre = document.getElementById('progres');
+      const tete = document.querySelector('.entete');
+      const maj = () => {
+        const h = document.documentElement.scrollHeight - innerHeight;
+        if (barre) barre.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
+        tete?.classList.toggle('ombre', scrollY > 8);
+      };
+      addEventListener('scroll', maj, { passive: true });
+      maj();
+      if (!reduit) {
+        const cibles = document.querySelectorAll<HTMLElement>(
+          '.bloc .titre-ligne, .bloc h2, .grille > *, .trio > *, .etapes > div, .lignes > div, .split > *, .piste, .encart, .pieces > div, .article-une, .deux > *, .entree-double a, .chiffres > div, .frise li, .objectifs li, .indicateurs li, .risques > div, .pays > *, .programme, .faq-mini details'
+        );
+        const io = new IntersectionObserver((es) => {
+          es.forEach((e) => { if (e.isIntersecting) { const t = e.target; t.classList.add('vu'); io.unobserve(t); setTimeout(() => t.classList.remove('rv', 'vu'), 1500); } });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        const dejaVu = new Set<Element>();
+        document.querySelectorAll('[data-stagger]').forEach((p) => {
+          Array.from(p.children).forEach((c, i) => (c as HTMLElement).style.setProperty('--d', `${Math.min(i, 8) * 0.09}s`));
+        });
+        cibles.forEach((el) => {
+          if (dejaVu.has(el) || el.closest('.hero, .entete-page')) return;
+          dejaVu.add(el);
+          const r = el.getBoundingClientRect();
+          if (r.top < innerHeight * 0.9 && r.bottom > 0) return;
+          el.classList.add('rv');
+          io.observe(el);
+        });
+        const compter = (el: HTMLElement) => {
+          const fin = Number(el.dataset.compte);
+          if (!fin) return;
+          const t0 = performance.now();
+          const duree = 1400;
+          const pas = (t: number) => {
+            const k = Math.min(1, (t - t0) / duree);
+            el.textContent = String(Math.round(fin * (1 - Math.pow(1 - k, 3))));
+            if (k < 1) requestAnimationFrame(pas);
+          };
+          el.textContent = '0';
+          requestAnimationFrame(pas);
+        };
+        const ioc = new IntersectionObserver((es) => {
+          es.forEach((e) => { if (e.isIntersecting) { compter(e.target as HTMLElement); ioc.unobserve(e.target); } });
+        }, { threshold: 0.5 });
+        document.querySelectorAll<HTMLElement>('[data-compte]').forEach((el) => ioc.observe(el));
+      }
+    </script>
+  </body>
+</html>

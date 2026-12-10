@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Fil from '../../components/Fil.astro';
+import { PROJETS } from '../../data/projets';
+const soins = PROJETS.find((p) => p.slug === 'continuite-soins-maternels')!;
+---
+<Base titre="Notre méthode" description="Du besoin au projet : décrire le besoin, vérifier le terrain, monter le dossier, suivre les résultats. La méthode de GEDUS Networks Sénégal.">
+  <div class="entete-page"><div class="wrap">
+    <Fil items={[{ label: 'À propos', href: '/a-propos/' }, { label: 'Notre méthode' }]} />
+    <div class="deux" style="gap:3rem">
+      <div>
+        <span class="surtitre">Notre méthode</span>
+        <h1>Du besoin au projet</h1>
+        <p class="chapo">Une commune connaît le problème. Une association connaît les usagers. Un partenaire apporte une compétence ou des moyens. Voici comment leurs rôles peuvent s'articuler.</p>
+        <a class="bouton bleu" href="/proposer-un-besoin/">Présenter le besoin d'une commune <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="etapes etapes-cadre">
+        <div><div><span class="qui">Habitants et commune</span><h3>Décrire le besoin</h3></div><p>Localiser le problème, préciser qui est concerné et décrire les solutions déjà essayées.</p></div>
+        <div><div><span class="qui">Usagers et équipe technique</span><h3>Vérifier le terrain</h3></div><p>Réunir les données de départ, comparer les options et discuter des conditions d'entretien.</p></div>
+        <div><div><span class="qui">GEDUS et porteur du projet</span><h3>Monter le dossier</h3></div><p>Choisir qui signe, bâtir un budget et préciser le rôle proposé à chaque partenaire.</p></div>
+        <div><div><span class="qui">Porteur, partenaires et usagers</span><h3>Suivre les résultats</h3></div><p>Si le projet est financé, comparer les résultats à la situation de départ et en rendre compte aux participants.</p></div>
+      </div>
+    </div>
+  </div></div>
+  <section class="bloc sable"><div class="wrap">
+    <h2>Voir la méthode sur un cas concret</h2>
+    <a href={`/projets/${soins.slug}/`} style="display:flex;justify-content:space-between;align-items:center;gap:1rem;text-decoration:none;border-top:1px solid var(--bordure);padding:1.4rem 0">
+      <span><span style="font-family:var(--serif);font-size:1.6rem;color:var(--bleu-nuit);display:block">{soins.titre}</span><span style="color:var(--texte)">Une piste à étudier avec les équipes du district pour comprendre où les transferts se ralentissent.</span></span>
+      <span class="lien-fleche">Ouvrir →</span>
+    </a>
+  </div></section>
+</Base>

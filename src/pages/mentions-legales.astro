@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import EnteteDePage from '../components/EnteteDePage.astro';
+import { SITE } from '../data/site';
+---
+<Base titre="Mentions légales et confidentialité" description="Éditeur, hébergement et traitement des données personnelles du site GEDUS Networks Sénégal.">
+  <EnteteDePage titre="Mentions légales et confidentialité" />
+  <section class="bloc"><div class="wrap prose">
+    <div class="note"><strong>Version provisoire.</strong> Les éléments marqués « à compléter » doivent être confirmés par le président avant la mise en ligne.</div>
+    <h2>Éditeur</h2>
+    <p>GEDUS Networks Sénégal, organisation non gouvernementale agréée par arrêté du ministre de l'Intérieur du {SITE.agrement} sous la dénomination « Global Education US Networks (GEDUS NETWORKS) ». Siège : {SITE.siege}. Adresse postale : {SITE.boitePostale}. Responsable de la publication : Paul Ndeb Basse, président. Réseau : Global Education US Networks Inc., Montclair (New Jersey, États-Unis).</p>
+    <h2>Hébergement</h2>
+    <p>Site hébergé sur la plateforme Vercel (Vercel Inc., États-Unis). Les formulaires sont traités par le service Formspree.</p>
+    <h2>Données personnelles</h2>
+    <p>Les formulaires collectent uniquement les informations que vous saisissez (nom, coordonnées, message) pour répondre à votre demande. Elles ne sont ni vendues ni cédées. Vous pouvez demander l'accès, la rectification ou la suppression de vos données en écrivant aux contacts de la page Contact. Durée de conservation : à compléter. Le traitement relève de la loi sénégalaise n° 2008-12 sur la protection des données à caractère personnel.</p>
+    <h2>Cookies et mesure d'audience</h2>
+    <p>Ce site n'utilise pas de cookies publicitaires. Une mesure d'audience sans cookie pourra être ajoutée.</p>
+  </div></section>
+</Base>

@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+import EnteteDePage from '../../components/EnteteDePage.astro';
+import CarteProjet from '../../components/CarteProjet.astro';
+import { PROJETS } from '../../data/projets';
+import { PROJETS_PLUS } from '../../data/projets-plus';
+import { RESEAU } from '../../data/reseau';
+import { secteurParSlug } from '../../data/secteurs';
+export function getStaticPaths() { return PROJETS.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+const sec = secteurParSlug(p.secteur);
+const plus = PROJETS_PLUS[p.slug];
+const prog = RESEAU.programmes.find((x) => x.slug === plus.programme)!;
+const autres = PROJETS.filter((x) => x.slug !== p.slug);
+const json = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: plus.questions.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.r } })),
+  },
+];
+---
+<Base titre={p.titre} description={p.resume} json={json}>
+  <EnteteDePage titre={p.titre} surtitre={sec.titre} fil={[{ label: 'Projets', href: '/projets/' }]} photo={p.photo} alt="" teinte={sec.tint}>
+    <span class="etiquette" style="margin-top:.5rem">{p.statut}</span>
+  </EnteteDePage>
+
+  <section class="bloc">
+    <div class="wrap deux large">
+      <div>
+        <h2>Le dossier en bref</h2>
+        <dl class="lignes def">
+          <div><dt>Besoin à vérifier</dt><dd>{p.besoin}</dd></div>
+          <div><dt>Territoire à identifier</dt><dd>{p.territoire}</dd></div>
+          <div><dt>Rôles envisagés</dt><dd>{p.roles}</dd></div>
+          <div><dt>Résultat à mesurer</dt><dd>{p.resultat}</dd></div>
+        </dl>
+        <h3 style="margin-top:2.5rem">Points à vérifier avec les acteurs locaux</h3>
+        <ul class="liste-coches">{p.aVerifier.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div>
+        <div class="encart cadre collant">
+          <h3>Examiner cette piste avec GEDUS</h3>
+          <p>Le territoire, le budget et le financement restent à préciser avec les acteurs concernés. Cette fiche ne décrit pas un résultat obtenu.</p>
+          <p><a class="bouton bleu" href="/devenir-partenaire/">Proposer une contribution <span aria-hidden="true">↗</span></a></p>
+          <p style="margin:0"><a href="/proposer-un-besoin/">Vous connaissez ce terrain ? Écrivez-nous</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc sable">
+    <div class="wrap">
+      <span class="surtitre">Déroulé envisagé</span>
+      <h2>Quatre phases, une décision à chaque étape</h2>
+      <ol class="frise" data-stagger>
+        {plus.phases.map((f, i) => (
+          <li><span class="pastille">{i + 1}</span><div><h3>{f.titre}</h3><p>{f.texte}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <div class="wrap split">
+      <div>
+        <span class="surtitre">Mesurer</span>
+        <h2>Indicateurs proposés</h2>
+        <p>Ces indicateurs sont des propositions de méthode, à valider avec les acteurs locaux avant tout démarrage. Aucune valeur n'est annoncée.</p>
+        <ul class="indicateurs" data-stagger>{plus.indicateurs.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div>
+        <span class="surtitre">Garde-fous</span>
+        <h2>Risques et réponses</h2>
+        <div class="risques" data-stagger>
+          {plus.risques.map((r) => <div><strong>{r.risque}</strong><p>{r.reponse}</p></div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc sable">
+    <div class="wrap split">
+      <div class="programme">
+        <span class="ico" aria-hidden="true">{prog.icone}</span>
+        <span class="etiquette">Programme du réseau lié</span>
+        <h3>{prog.titre}</h3>
+        <p>{prog.resume}</p>
+        <a class="lien-fleche" href="/reseau-gedus/">Voir tous les programmes du réseau →</a>
+      </div>
+      <div>
+        <h2>Questions sur cette fiche</h2>
+        <div class="faq-mini">
+          {plus.questions.map((x) => <details><summary>{x.q}</summary><p>{x.r}</p></details>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <div class="wrap">
+      <div class="titre-ligne"><h2>Autres pistes à l'étude</h2><a class="lien-fleche" href="/projets/">Tous les projets →</a></div>
+      <div class="grille n2" data-stagger>{autres.map((x) => <CarteProjet p={x} />)}</div>
+    </div>
+  </section>
+</Base>

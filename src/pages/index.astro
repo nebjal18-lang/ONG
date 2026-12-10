@@ -1,0 +1,204 @@
+---
+import Base from '../layouts/Base.astro';
+import CarteSecteur from '../components/CarteSecteur.astro';
+import CarteProjet from '../components/CarteProjet.astro';
+import { SECTEURS } from '../data/secteurs';
+import { PROJETS } from '../data/projets';
+import { SITE } from '../data/site';
+import { RESEAU } from '../data/reseau';
+import { AGREMENT } from '../data/dossier';
+const DIAPOS = [
+  { photo: '/images/photos/hero-pirogues.jpg', alt: 'Pêcheurs préparant leurs filets près de pirogues colorées sur une plage du Sénégal', surtitre: 'Notre mission au Sénégal', avant: 'Construire des projets', accent: 'avec les habitants.', texte: "Avec les collectivités et les partenaires, notre mission est de répondre aux priorités des habitants, de l'accès aux soins aux revenus des familles.", href: '/a-propos/', cta: "Découvrir l'ONG", href2: '/projets/', cta2: 'Explorer les projets' },
+  { photo: '/images/photos/sante.jpg', alt: '', surtitre: 'Santé communautaire', avant: 'Des soins plus proches', accent: 'des familles.', texte: "Nutrition des enfants, santé de la mère, formation d'agents de santé communautaires : des activités inscrites à notre programme, à construire avec les districts.", href: '/secteurs/sante/', cta: 'Voir le secteur santé', href2: '/projets/continuite-soins-maternels/', cta2: 'Soins maternels' },
+  { photo: '/images/photos/education.jpg', alt: '', surtitre: 'Éducation et formation', avant: 'Des écoles où chaque fille', accent: 'peut apprendre.', texte: "Latrines scolaires, hygiène menstruelle, jardins potagers : des projets pensés avec les directions d'école et les parents.", href: '/projets/latrines-hygiene-menstruelle/', cta: 'Latrines et hygiène', href2: '/secteurs/education-formation/', cta2: "Secteur éducation" },
+  { photo: '/images/photos/economie.jpg', alt: '', surtitre: 'Économie locale', avant: 'Des revenus durables pour', accent: 'les femmes et les jeunes.', texte: "Coopératives villageoises, gestion simplifiée, conservation et vente des produits : des pistes étudiées avec celles et ceux qui produisent.", href: '/projets/entrepreneuriat-femmes-rurales/', cta: 'Entrepreneuriat rural', href2: '/projets/froid-solaire-peche/', cta2: 'Froid solaire et pêche' },
+  { photo: '/images/photos/durable.jpg', alt: '', surtitre: 'Développement durable', avant: "Protéger la terre", accent: "et l'eau.", texte: "Reboisement, eau potable, restauration d'une mangrove avec ses usagers : l'environnement est le premier capital des communautés.", href: '/projets/restauration-mangrove/', cta: 'La mangrove', href2: '/secteurs/developpement-durable/', cta2: 'Secteur durable' },
+  { photo: '/images/photos/droits.jpg', alt: '', surtitre: 'Droits humains et paix', avant: 'Faire entendre chaque voix,', accent: 'cultiver la paix.', texte: "Leadership des femmes, prévention des violences, éducation civique : agir pour que chacun connaisse et exerce ses droits.", href: '/secteurs/droits-humains-paix/', cta: 'Voir le secteur', href2: '/proposer-un-besoin/', cta2: 'Proposer un besoin' },
+];
+const annees = new Date().getFullYear() - RESEAU.creation;
+const mangrove = PROJETS.find((p) => p.slug === 'restauration-mangrove')!;
+---
+<Base titre="Accueil">
+  <section class="hero hero-slider" aria-roledescription="carousel" aria-label="À la une" id="hero">
+    <div class="diapos" id="diapos" aria-live="off">
+      {DIAPOS.map((d, i) => (
+        <article class={`diapo${i === 0 ? ' actif' : ''}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} sur ${DIAPOS.length}`} data-i={i}>
+          <div class="photo"><img src={d.photo} alt={d.alt} width="580" height="468" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} /></div>
+          <div class="wrap">
+            <div class="texte">
+              <span class="surtitre">{d.surtitre}</span>
+              {i === 0
+                ? <h1 class="titre-diapo">{d.avant.split(' ').map((m, k) => <span class="mot" style={`--i:${k}`}>{m} </span>)}<em>{d.accent.split(' ').map((m, k) => <span class="mot" style={`--i:${k + 4}`}>{m} </span>)}</em></h1>
+                : <p class="titre-diapo" role="heading" aria-level="2">{d.avant.split(' ').map((m, k) => <span class="mot" style={`--i:${k}`}>{m} </span>)}<em>{d.accent.split(' ').map((m, k) => <span class="mot" style={`--i:${k + 4}`}>{m} </span>)}</em></p>}
+              <p class="chapo-diapo">{d.texte}</p>
+              <div class="actions">
+                <a class="bouton" href={d.href}>{d.cta} <span aria-hidden="true">↗</span></a>
+                <a class="lien-fleche" href={d.href2}>{d.cta2} →</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="hero-controles">
+      <button type="button" class="fl" id="prec" aria-label="Diapositive précédente">←</button>
+      <div class="points" role="tablist" aria-label="Choisir une diapositive">
+        {DIAPOS.map((d, i) => <button type="button" role="tab" class={i === 0 ? 'actif' : ''} aria-selected={i === 0 ? 'true' : 'false'} aria-label={`Aller à : ${d.surtitre}`} data-go={i}><i></i></button>)}
+      </div>
+      <button type="button" class="fl" id="suiv" aria-label="Diapositive suivante">→</button>
+      <button type="button" class="fl pause" id="pause" aria-label="Mettre en pause le défilement" aria-pressed="false">❚❚</button>
+    </div>
+    <div class="hero-temps" aria-hidden="true"><i id="temps"></i></div>
+  </section>
+
+  <div class="confiance"><div class="wrap">
+    <span class="badge"><i aria-hidden="true">✓</i> ONG agréée au Sénégal</span>
+    <p>Arrêté du ministre de l'Intérieur du <strong>{AGREMENT.date}</strong>, dans cinq domaines : santé, droits de l'homme et paix, éducation, développement durable, développement économique et social. Siège à Dakar.</p>
+    <a class="lien-fleche" href="/transparence/">Voir l'arrêté →</a>
+  </div></div>
+  <div class="entree-double">
+    <a href="/proposer-un-besoin/"><div><small>Communes et associations</small><strong>Présenter un besoin local</strong></div><span class="rond" aria-hidden="true">→</span></a>
+    <a href="/devenir-partenaire/"><div><small>Fondations, institutions et entreprises</small><strong>Proposer un partenariat</strong></div><span class="rond" aria-hidden="true">→</span></a>
+  </div>
+
+  <section class="bandeau-chiffres">
+    <div class="wrap">
+      <div class="chiffres sombre" data-stagger>
+        <div><strong data-compte={SECTEURS.length}>{SECTEURS.length}</strong><span>secteurs d'intervention</span></div>
+        <div><strong data-compte={PROJETS.length}>{PROJETS.length}</strong><span>projets inscrits ou à l'étude</span></div>
+        <div><strong data-compte={RESEAU.pays.length}>{RESEAU.pays.length}</strong><span>pays dans le réseau GEDUS</span></div>
+        <div><strong data-compte={annees}>{annees}</strong><span>ans d'existence du réseau</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="bloc">
+    <div class="wrap">
+      <div class="titre-ligne"><h2>Nos secteurs d'intervention</h2><a class="lien-fleche" href="/secteurs/">Voir les cinq secteurs →</a></div>
+      <div class="grille n5">{SECTEURS.map((s) => <CarteSecteur s={s} />)}</div>
+    </div>
+  </section>
+
+  <section class="bloc" style="padding-top:0">
+    <div class="wrap">
+      <div class="piste">
+        <img src={mangrove.photo} alt="Deux personnes plantant de jeunes palétuviers dans une mangrove" loading="lazy" width="579" height="285" />
+        <div class="corps">
+          <span class="etiquette">Piste à étudier</span>
+          <h2 style="margin-top:.8rem">Restaurer une mangrove avec ses usagers</h2>
+          <p>Comment plusieurs communes pourraient-elles choisir les parcelles à restaurer et suivre la reprise de la végétation ?</p>
+          <a class="lien-fleche" href={`/projets/${mangrove.slug}/`}>Ouvrir la fiche projet →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc sable">
+    <div class="wrap deux">
+      <div>
+        <span class="surtitre">Qui sommes-nous</span>
+        <h2>Une ONG sénégalaise, membre d'un réseau international</h2>
+        <p>GEDUS Networks Sénégal fait partie du réseau Global Education US (GEDUS) Networks, présent en Côte d'Ivoire, en Guinée, au Sénégal, au Cameroun, au Burundi, au Niger et au Bénin. Le réseau a été accrédité auprès des Nations unies à New York le 22 janvier 2025.</p>
+        <p>La section sénégalaise est dirigée par un bureau local et est agréée par arrêté du ministre de l'Intérieur du {SITE.agrement}. Son siège est à Dakar.</p>
+        <a class="bouton bleu" href="/a-propos/equipe-gouvernance/">Équipe et gouvernance <span aria-hidden="true">↗</span></a>
+      </div>
+      <div>
+        <span class="surtitre">Notre méthode</span>
+        <h2>Partir du besoin, documenter, mesurer</h2>
+        <ul class="liste-coches">
+          <li>Partir d'un besoin observé, daté et localisé</li>
+          <li>Choisir le porteur adapté : GEDUS, une coopérative, une association de femmes</li>
+          <li>Convenir des engagements de chaque partenaire avant tout dépôt de dossier</li>
+          <li>Mesurer et publier les résultats</li>
+        </ul>
+        <a class="lien-fleche" href="/a-propos/methode/">Lire la méthode →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <div class="wrap">
+      <div class="titre-ligne"><h2>Un réseau présent dans sept pays</h2><a class="lien-fleche" href="/reseau-gedus/">Découvrir le réseau →</a></div>
+      <p class="chapo" style="margin-bottom:1.5rem">Quatre programmes du réseau portent sur l'éducation des filles, la santé et l'hygiène, l'éducation des adultes et la micro-entreprise.</p>
+      <div class="defile" aria-hidden="true"><div class="piste-defile">
+        {[...RESEAU.pays, ...RESEAU.pays].map((p) => <span>{p.nom}</span>)}
+      </div></div>
+      <div class="grille n4" style="margin-top:2rem" data-stagger>
+        {RESEAU.programmes.map((p) => (
+          <a class="programme mini" href="/reseau-gedus/"><span class="ico" aria-hidden="true">{p.icone}</span><h3>{p.titre.replace('Programme ', '')}</h3><p>{p.resume.split('.')[0]}.</p></a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="bloc">
+    <div class="wrap">
+      <div class="titre-ligne"><h2>Des projets à l'étude</h2><a class="lien-fleche" href="/projets/">Tous les projets →</a></div>
+      <p class="chapo" style="margin-bottom:2rem">Ces projets sont inscrits au programme du dossier d'agrément ou étudiés avec les acteurs locaux. Ce ne sont pas encore des réalisations.</p>
+      <div class="grille n3">{PROJETS.map((p) => <CarteProjet p={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="bloc nuit">
+    <div class="wrap deux">
+      <div>
+        <h2>Vous étudiez une collaboration avec GEDUS ?</h2>
+        <p>L'agrément, la gouvernance, les rapports d'activité et les comptes sont décrits sur la page Transparence. Vous pouvez demander une pièce précise.</p>
+      </div>
+      <div style="align-self:center"><a class="bouton" href="/transparence/">Consulter la page Transparence <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const hero = document.getElementById('hero');
+  if (hero) {
+    const diapos = Array.from(hero.querySelectorAll<HTMLElement>('.diapo'));
+    const points = Array.from(hero.querySelectorAll<HTMLButtonElement>('[data-go]'));
+    const temps = document.getElementById('temps') as HTMLElement;
+    const btnPause = document.getElementById('pause') as HTMLButtonElement;
+    const zone = document.getElementById('diapos') as HTMLElement;
+    const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DUREE = 6500;
+    let cur = 0, timer = 0, pausedByUser = reduit, hovering = false, debut = 0, reste = DUREE;
+    const afficher = (n: number) => {
+      cur = (n + diapos.length) % diapos.length;
+      diapos.forEach((d, i) => { d.classList.toggle('actif', i === cur); d.setAttribute('aria-hidden', String(i !== cur)); });
+      points.forEach((p, i) => { p.classList.toggle('actif', i === cur); p.setAttribute('aria-selected', String(i === cur)); });
+      const img = diapos[cur].querySelector('img'); if (img) img.loading = 'eager';
+      const suivante = diapos[(cur + 1) % diapos.length].querySelector('img'); if (suivante) suivante.loading = 'eager';
+      relancer(DUREE);
+    };
+    const barre = (ms: number) => {
+      temps.style.transition = 'none'; temps.style.transform = 'scaleX(0)'; void temps.offsetWidth;
+      if (!pausedByUser && !hovering) { temps.style.transition = 'transform ' + ms + 'ms linear'; temps.style.transform = 'scaleX(1)'; }
+    };
+    const relancer = (ms: number) => {
+      clearTimeout(timer); reste = ms; debut = performance.now(); barre(ms);
+      if (!pausedByUser && !hovering) timer = window.setTimeout(() => afficher(cur + 1), ms);
+    };
+    const suspendre = () => { clearTimeout(timer); reste = Math.max(400, reste - (performance.now() - debut)); const p = temps.getBoundingClientRect().width / (temps.parentElement as HTMLElement).getBoundingClientRect().width; temps.style.transition = 'none'; temps.style.transform = 'scaleX(' + p + ')'; };
+    const reprendre = () => { if (pausedByUser || hovering) return; debut = performance.now(); temps.style.transition = 'transform ' + reste + 'ms linear'; temps.style.transform = 'scaleX(1)'; clearTimeout(timer); timer = window.setTimeout(() => afficher(cur + 1), reste); };
+    document.getElementById('prec')?.addEventListener('click', () => afficher(cur - 1));
+    document.getElementById('suiv')?.addEventListener('click', () => afficher(cur + 1));
+    points.forEach((p) => p.addEventListener('click', () => afficher(Number(p.dataset.go))));
+    btnPause.addEventListener('click', () => {
+      pausedByUser = !pausedByUser;
+      btnPause.setAttribute('aria-pressed', String(pausedByUser));
+      btnPause.textContent = pausedByUser ? '▶' : '❚❚';
+      btnPause.setAttribute('aria-label', pausedByUser ? 'Reprendre le défilement' : 'Mettre en pause le défilement');
+      zone.setAttribute('aria-live', pausedByUser ? 'polite' : 'off');
+      if (pausedByUser) suspendre(); else reprendre();
+    });
+    hero.addEventListener('mouseenter', () => { hovering = true; suspendre(); });
+    hero.addEventListener('mouseleave', () => { hovering = false; reprendre(); });
+    hero.addEventListener('focusin', () => { hovering = true; suspendre(); });
+    hero.addEventListener('focusout', () => { hovering = false; reprendre(); });
+    hero.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') afficher(cur + 1); if (e.key === 'ArrowLeft') afficher(cur - 1); });
+    let x0 = 0;
+    hero.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) afficher(cur + (dx < 0 ? 1 : -1)); }, { passive: true });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) suspendre(); else reprendre(); });
+    if (reduit) { btnPause.setAttribute('aria-pressed', 'true'); btnPause.textContent = '▶'; zone.setAttribute('aria-live', 'polite'); }
+    diapos.forEach((d, i) => d.setAttribute('aria-hidden', String(i !== 0)));
+    relancer(DUREE);
+  }
+</script>

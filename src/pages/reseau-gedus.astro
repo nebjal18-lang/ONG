@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import EnteteDePage from '../components/EnteteDePage.astro';
+import { RESEAU } from '../data/reseau';
+import { SECTEURS } from '../data/secteurs';
+import { SITE } from '../data/site';
+const annees = new Date().getFullYear() - RESEAU.creation;
+const json = [{
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'Le réseau GEDUS Networks',
+  url: SITE.url + '/reseau-gedus/',
+  inLanguage: 'fr',
+  about: { '@type': 'Organization', name: RESEAU.nom, url: RESEAU.site, foundingDate: String(RESEAU.creation), founder: { '@type': 'Person', name: RESEAU.fondateur.nom } },
+}];
+---
+<Base titre="Le réseau GEDUS Networks" description="Le réseau international Global Education US (GEDUS) Networks : fondateur, mission, objectifs, programmes et pays membres, dont le Sénégal." json={json}>
+  <EnteteDePage titre="Le réseau GEDUS Networks" surtitre="Un réseau, sept pays" chapo="GEDUS Networks Sénégal est la section sénégalaise du réseau Global Education US. Cette page résume ce que le réseau publie sur son site officiel." photo="/images/photos/a-propos.jpg" alt="" />
+
+  <section class="bloc" style="padding-top:2rem">
+    <div class="wrap">
+      <div class="chiffres" data-stagger>
+        <div><strong data-compte={annees}>{annees}</strong><span>ans d'existence du réseau<br /><small>depuis {RESEAU.creation}</small></span></div>
+        <div><strong data-compte={RESEAU.pays.length}>{RESEAU.pays.length}</strong><span>pays membres en Afrique<br /><small>dont le Sénégal</small></span></div>
+        <div><strong data-compte={RESEAU.programmes.length}>{RESEAU.programmes.length}</strong><span>programmes outre-mer<br /><small>éducation, santé, économie</small></span></div>
+        <div><strong data-compte={RESEAU.objectifs.length}>{RESEAU.objectifs.length}</strong><span>objectifs du réseau<br /><small>publiés sur le site officiel</small></span></div>
+      </div>
+      <p class="source">Source : <a href={RESEAU.site} rel="noopener">gedusnetworksinaction.org</a>, pages « À propos », « Nos activités » et « Membres dans le monde ».</p>
+    </div>
+  </section>
+
+  <section class="bloc sable">
+    <div class="wrap split">
+      <div>
+        <span class="surtitre">Notre histoire</span>
+        <h2>Né d'une conviction : s'aider soi-même et aider les autres</h2>
+        <p>Le réseau a été créé en {RESEAU.creation} par <strong>{RESEAU.fondateur.nom}</strong>, défenseur des droits humains, dans l'espoir d'aider sa famille et d'autres personnes à améliorer leur vie.</p>
+        <p>Sa phrase fondatrice : « Nous faisons tous des erreurs chaque jour. Nous avons donc tous besoin d'aide pour nous rappeler des informations éducatives importantes et des messages qui élèvent. »</p>
+        <p>Vision : <em class="plain">{RESEAU.vision}</em></p>
+      </div>
+      <div class="encart cadre">
+        <h3>Repères sur les Nations unies</h3>
+        <ol class="chrono">
+          {RESEAU.onu.map((o) => <li><strong>{o.date}</strong><span>{o.texte}</span></li>)}
+        </ol>
+        <p class="note">Ces repères sont ceux du réseau. Ils seront rapprochés des documents officiels dans la page Transparence.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <div class="wrap">
+      <span class="surtitre">Mission</span>
+      <h2>Sept objectifs, cinq moyens d'action</h2>
+      <div class="split" style="margin-top:2rem">
+        <ol class="objectifs" data-stagger>
+          {RESEAU.objectifs.map((o, i) => <li><span class="num">{i + 1}</span><p>{o}</p></li>)}
+        </ol>
+        <div class="encart cadre">
+          <h3>Moyens d'action</h3>
+          <ul class="liste-coches">{RESEAU.moyens.map((m) => <li>{m}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc sable">
+    <div class="wrap">
+      <span class="surtitre">Programmes du réseau</span>
+      <h2>Quatre programmes en Afrique, un aux États-Unis</h2>
+      <p class="chapo">La page « Nos activités » du réseau cite sept pays d'Afrique : Côte d'Ivoire, Guinée, Sénégal, Cameroun, Burundi, Niger et Bénin. Le réseau indique aider 250 à 300 mères célibataires tous les trois mois dans chaque pays africain.</p>
+      <div class="grille n2" style="margin-top:2rem" data-stagger>
+        {RESEAU.programmes.map((p) => (
+          <article class="programme">
+            <span class="ico" aria-hidden="true">{p.icone}</span>
+            <h3>{p.titre}</h3>
+            <p>{p.resume}</p>
+            <ul class="liste-coches">{p.points.map((x) => <li>{x}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <div class="programme usa rv-off">
+        <span class="etiquette">États-Unis</span>
+        <h3>{RESEAU.programmeUsa.titre}</h3>
+        <p>{RESEAU.programmeUsa.resume}</p>
+      </div>
+      <p class="note">Ces programmes décrivent l'action du réseau. Les actions menées au Sénégal seront publiées avec preuves dans la page Projets, dès qu'elles seront documentées.</p>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <div class="wrap">
+      <span class="surtitre">Sept pays</span>
+      <h2>Les sections du réseau</h2>
+      <div class="pays" data-stagger>
+        {RESEAU.pays.map((p) => (
+          p.ici
+            ? <a class="pays-carte ici" href="/"><strong>{p.nom}</strong><small>Vous êtes ici</small></a>
+            : p.url
+              ? <a class="pays-carte" href={p.url} rel="noopener"><strong>{p.nom}</strong><small>Site de la section ↗</small></a>
+              : <a class="pays-carte" href={RESEAU.site} rel="noopener"><strong>{p.nom}</strong><small>Voir le site du réseau ↗</small></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc sable">
+    <div class="wrap">
+      <span class="surtitre">Le réseau en action</span>
+      <h2>Des activités d'autres sections du réseau</h2>
+      <p class="chapo">Ces photos viennent du dossier d'agrément. Elles montrent des activités des sections de Côte d'Ivoire et du Cameroun, pas du Sénégal.</p>
+      <div class="galerie" data-stagger>
+        <figure><img src="/images/photos/reseau-cote-ivoire.jpg" alt="Un orateur s'adresse à un groupe de femmes assises lors d'une rencontre de la section Côte d'Ivoire" loading="lazy" width="900" height="640" /><figcaption><strong>Côte d'Ivoire</strong>Rencontre avec des femmes de la communauté.</figcaption></figure>
+        <figure><img src="/images/photos/reseau-cameroun.jpg" alt="Une bénévole enregistre une femme lors d'une journée de la section Cameroun, sous une tente" loading="lazy" width="900" height="675" /><figcaption><strong>Cameroun</strong>Accueil et enregistrement lors d'une journée communautaire.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="bloc nuit">
+    <div class="wrap deux">
+      <div>
+        <h2>Siège du réseau</h2>
+        <p>{RESEAU.siege.adresse}</p>
+        <p><a href={`mailto:${RESEAU.siege.email}`}>{RESEAU.siege.email}</a> · {RESEAU.siege.tel.join(' · ')}</p>
+      </div>
+      <div style="align-self:center">
+        <a class="bouton" href={RESEAU.site} rel="noopener">Visiter le site officiel du réseau <span aria-hidden="true">↗</span></a>
+        <p style="margin-top:1rem"><a class="lien-fleche" href="/secteurs/">Voir nos {SECTEURS.length} secteurs au Sénégal →</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
