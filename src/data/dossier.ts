@@ -32,6 +32,7 @@ export const HISTOIRE = [
   { date: '11 février 2022', titre: 'Un bureau local et des commissaires aux comptes', texte: "Le bureau local de douze membres et le commissariat aux comptes de deux membres sont adoptés, puis déposés avec les documents du siège." },
   { date: '17 août 2023', titre: 'Examen du dossier par l\'État', texte: "La Commission interministérielle consultative examine le dossier d'agrément de l'organisation." },
   { date: '25 octobre 2023', titre: 'Agrément par arrêté', texte: "Le ministre de l'Intérieur agrée l'organisation en qualité d'ONG, dans cinq domaines : santé, droits de l'homme et paix, éducation, développement durable, développement économique et social." },
+  { date: '30 octobre 2023', titre: 'Immatriculation statistique (NINEA)', texte: "L'Agence nationale de la statistique et de la démographie attribue à l'organisation le numéro NINEA 010722660." },
   { date: '22 janvier 2025', titre: 'Accréditation du réseau à New York', texte: "Actualité publiée par le réseau : accréditation de GEDUS Networks auprès des Nations unies à New York." },
 ] as const;
 
@@ -90,3 +91,24 @@ export const PREVU: Record<string, string[]> = {
     'Renforcement de capacités en gestion et en comptabilité simplifiée, entrepreneuriat des femmes rurales',
   ],
 };
+
+export const IMMATRICULATION = {
+  ninea: '010722660',
+  date: '30 octobre 2023',
+  organisme: 'Agence nationale de la statistique et de la démographie (ANSD)',
+  denomination: 'Global Education US Networks',
+  sigle: 'GEDUS NETWORKS',
+  regime: 'Organisation non gouvernementale (ONG)',
+  adresse: 'Central Park, immeuble 4C, en face de la SENELEC, Dakar',
+  dirigeant: 'Paul Ndeb Basse, président',
+  activites: [
+    "Élimination de la pauvreté et réduction des inégalités et de l'exclusion",
+    "Égalité des sexes et autonomisation des femmes",
+    "Lutte contre la faim, sécurité alimentaire, amélioration de la nutrition et promotion de l'agriculture durable",
+  ],
+} as const;
+
+export const BANQUE = {
+  texte:
+    "Un compte bancaire est ouvert au nom de GEDUS NETWORKS auprès d'Al Rahma Microfinance Islamique, à Dakar. Les coordonnées bancaires ne sont pas publiées sur ce site : elles sont remises sur demande, après vérification de l'identité du demandeur, pour éviter les fraudes.",
+} as const;

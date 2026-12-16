@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 import EnteteDePage from '../components/EnteteDePage.astro';
 import Formulaire from '../components/Formulaire.astro';
 import { SITE } from '../data/site';
-import { AGREMENT, STATUT_FISCAL, FINANCEMENT, BUREAU_FONCTIONS } from '../data/dossier';
+import { AGREMENT, STATUT_FISCAL, FINANCEMENT, BUREAU_FONCTIONS, IMMATRICULATION, BANQUE } from '../data/dossier';
 const groupes = [...new Set(BUREAU_FONCTIONS.map((b) => b.groupe))];
 ---
-<Base titre="Transparence" description="Arrêté d'agrément du 25 octobre 2023, statut fiscal du siège, gouvernance, financement annoncé, rapports et comptes de GEDUS Networks Sénégal.">
+<Base titre="Transparence" description="Arrêté d'agrément du 25 octobre 2023, NINEA 010722660, statut fiscal du siège, gouvernance, financement annoncé, rapports et comptes de GEDUS Networks Sénégal.">
   <EnteteDePage titre="Transparence" surtitre="Espace documentaire" chapo="Vous examinez une collaboration avec GEDUS ? Voici les pièces publiées, et celles qu'il faut demander." />
 
   <section class="bloc" style="padding-top:1rem"><div class="wrap">
@@ -41,6 +41,26 @@ const groupes = [...new Set(BUREAU_FONCTIONS.map((b) => b.groupe))];
 
   <section class="bloc"><div class="wrap">
     <span class="surtitre">Pièce 2</span>
+    <h2>Immatriculation statistique (NINEA)</h2>
+    <div class="split">
+      <dl class="lignes def">
+        <div><dt>Numéro NINEA</dt><dd><strong>{IMMATRICULATION.ninea}</strong></dd></div>
+        <div><dt>Délivré par</dt><dd>{IMMATRICULATION.organisme}, le {IMMATRICULATION.date}</dd></div>
+        <div><dt>Dénomination</dt><dd>{IMMATRICULATION.denomination} (sigle : {IMMATRICULATION.sigle})</dd></div>
+        <div><dt>Régime juridique</dt><dd>{IMMATRICULATION.regime}</dd></div>
+        <div><dt>Établissement</dt><dd>{IMMATRICULATION.adresse}</dd></div>
+        <div><dt>Dirigeant déclaré</dt><dd>{IMMATRICULATION.dirigeant}</dd></div>
+      </dl>
+      <div class="encart cadre">
+        <h3>Activités déclarées</h3>
+        <ul class="liste-coches">{IMMATRICULATION.activites.map((a) => <li>{a}</li>)}</ul>
+        <p class="note">Le NINEA identifie l'organisation auprès de l'administration sénégalaise (banques, marchés, conventions).</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="bloc sable"><div class="wrap">
+    <span class="surtitre">Pièce 3</span>
     <h2>Statut fiscal du siège du réseau</h2>
     <div class="split">
       <div>
@@ -55,7 +75,7 @@ const groupes = [...new Set(BUREAU_FONCTIONS.map((b) => b.groupe))];
   </div></section>
 
   <section class="bloc sable"><div class="wrap">
-    <span class="surtitre">Pièce 3</span>
+    <span class="surtitre">Pièce 4</span>
     <h2>Gouvernance et signature</h2>
     <p class="chapo">Les statuts du réseau prévoient une organisation à but non lucratif : aucune partie du bénéfice net ne profite aux administrateurs ni aux dirigeants. En cas de dissolution, les actifs vont à des organismes caritatifs, éducatifs ou scientifiques.</p>
     <div class="split" style="margin-top:2rem">
@@ -79,13 +99,15 @@ const groupes = [...new Set(BUREAU_FONCTIONS.map((b) => b.groupe))];
 
   <section class="bloc"><div class="wrap split">
     <div>
-      <span class="surtitre">Pièce 4</span>
+      <span class="surtitre">Pièce 5</span>
       <h2>Financement annoncé</h2>
       <p>{FINANCEMENT.texte}</p>
       <p class="note">Cet accord décrit un engagement du siège. Les comptes réels et les montants utilisés par projet seront publiés avec les rapports d'activité.</p>
+      <h3 style="margin-top:1.5rem">Compte bancaire</h3>
+      <p>{BANQUE.texte}</p>
     </div>
     <div>
-      <span class="surtitre">Pièce 5</span>
+      <span class="surtitre">Pièce 6</span>
       <h2>Rapports d'activité et comptes</h2>
       <p>Aucun rapport d'activité ni état financier de la section sénégalaise n'est encore publié sur ce site. Indiquez le projet, l'exercice et le type de pièce souhaités : l'équipe précisera ce qui existe et ce qu'elle peut communiquer.</p>
     </div>
@@ -99,7 +121,7 @@ const groupes = [...new Set(BUREAU_FONCTIONS.map((b) => b.groupe))];
     <Formulaire nom="demande-piece" bouton="Écrire à GEDUS pour un document">
       <label for="o">Organisme</label><input id="o" name="organisme" required />
       <label for="p">Pièce souhaitée</label>
-      <select id="p" name="piece" required><option value="">Sélectionner</option><option>Copie de l'agrément</option><option>Statuts</option><option>Justificatif de fonction ou délégation</option><option>Rapport d'activité</option><option>États financiers</option><option>Autre</option></select>
+      <select id="p" name="piece" required><option value="">Sélectionner</option><option>Copie de l'agrément</option><option>Statuts</option><option>Justificatif de fonction ou délégation</option><option>Coordonnées bancaires</option><option>Attestation NINEA</option><option>Rapport d'activité</option><option>États financiers</option><option>Autre</option></select>
       <label for="u">Usage prévu et échéance</label><textarea id="u" name="usage" required></textarea>
       <label for="c2">E-mail ou téléphone</label><input id="c2" name="contact" required />
     </Formulaire>
