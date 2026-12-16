@@ -90,6 +90,20 @@ const FAQ = [
        ${lignes(al, 60, 380 + ql.length * 86 + 50, 38, '#e6e9fb', 54)}
        ${pied('sombre')}`) }]), `faq-${i++}.jpg`);
   }
+  // 4b. Carte ECOSOC (sans image du PDF)
+  {
+    const tl = wrap('Le réseau GEDUS reconnu par les Nations unies', 22);
+    const dl = wrap('Le 10 juin 2025, le Conseil économique et social (ECOSOC) a accordé le statut consultatif spécial à Gedus Networks, Inc. Lettre officielle du 12 juin 2025.', 40);
+    await save(fond(BLEU).composite([{ input: svg(
+      `<circle cx="940" cy="150" r="380" fill="${MARINE}"/>
+       <text x="60" y="190" font-family="Arial,sans-serif" font-size="26" letter-spacing="4" font-weight="700" fill="${ORANGE}">UN DOCUMENT, UNE PREUVE</text>
+       ${lignes(tl, 60, 340, 80, '#fff', 96, SER, 700)}
+       <rect x="60" y="${340 + tl.length * 96 - 40}" width="100" height="8" fill="${ORANGE}"/>
+       ${lignes(dl, 60, 340 + tl.length * 96 + 50, 36, '#e6e9fb', 52)}
+       <text x="60" y="900" font-family="Arial,sans-serif" font-size="26" fill="#cdd3f5">Statut du siège américain du réseau, pas de chaque section.</text>
+       <text x="60" y="945" font-family="Arial,sans-serif" font-size="26" fill="#cdd3f5">Lettre complète : page Transparence du site.</text>
+       ${pied('sombre')}`) }]), 'document-ecosoc.jpg');
+  }
   // 5. Photo de profil et bannière Facebook
   const logo = await sharp(path.join(R, 'public/images/logo-gedus-400.jpg')).resize(360, 360, { fit: 'contain', background: '#fff' }).toBuffer();
   await save(sharp({ create: { width: 1080, height: 1080, channels: 3, background: '#fff' } }).composite([{ input: logo, left: 360, top: 360 }]), 'profil-logo.jpg');
