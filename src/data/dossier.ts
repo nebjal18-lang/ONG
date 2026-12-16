@@ -33,7 +33,8 @@ export const HISTOIRE = [
   { date: '17 août 2023', titre: 'Examen du dossier par l\'État', texte: "La Commission interministérielle consultative examine le dossier d'agrément de l'organisation." },
   { date: '25 octobre 2023', titre: 'Agrément par arrêté', texte: "Le ministre de l'Intérieur agrée l'organisation en qualité d'ONG, dans cinq domaines : santé, droits de l'homme et paix, éducation, développement durable, développement économique et social." },
   { date: '30 octobre 2023', titre: 'Immatriculation statistique (NINEA)', texte: "L'Agence nationale de la statistique et de la démographie attribue à l'organisation le numéro NINEA 010722660." },
-  { date: '22 janvier 2025', titre: 'Accréditation du réseau à New York', texte: "Actualité publiée par le réseau : accréditation de GEDUS Networks auprès des Nations unies à New York." },
+  { date: '22 janvier 2025', titre: 'Accréditation annoncée à New York', texte: "Actualité publiée par le réseau sur son site : accréditation de GEDUS Networks auprès des Nations unies à New York." },
+  { date: '10 juin 2025', titre: 'Statut consultatif spécial auprès de l\'ONU', texte: "Le Conseil économique et social des Nations unies (ECOSOC) approuve l'octroi du statut consultatif spécial à Gedus Networks, Inc. Lettre officielle du 12 juin 2025." },
 ] as const;
 
 // Fonctions du bureau local telles que déclarées en février 2022 (sans les noms, qui évoluent).
@@ -111,4 +112,29 @@ export const IMMATRICULATION = {
 export const BANQUE = {
   texte:
     "Un compte bancaire est ouvert au nom de GEDUS NETWORKS auprès d'Al Rahma Microfinance Islamique, à Dakar. Les coordonnées bancaires ne sont pas publiées sur ce site : elles sont remises sur demande, après vérification de l'identité du demandeur, pour éviter les fraudes.",
+} as const;
+
+export const ECOSOC = {
+  decision: '10 juin 2025',
+  lettre: '12 juin 2025',
+  statut: 'statut consultatif spécial',
+  beneficiaire: 'Gedus Networks, Inc.',
+  emetteur: "Service des organisations non gouvernementales, Département des affaires économiques et sociales de l'ONU (DAES), New York",
+  premierRapport: '1er juin 2029, pour la période 2025-2028',
+  pdf: '/documents/ecosoc-statut-consultatif-2025.pdf',
+  droits: [
+    "Désigner des représentants officiels au siège de l'ONU à New York, à Genève et à Vienne",
+    "Assister, comme observateur, aux réunions publiques de l'ECOSOC, du Conseil des droits de l'homme et de certains autres organes",
+    "Présenter des communications écrites sur les sujets de sa compétence (500 mots au plus pour le statut spécial)",
+    "Être consulté par l'ECOSOC et ses organes, et consulter le Secrétariat de l'ONU sur des questions d'intérêt commun",
+  ],
+  raisons: [
+    "C'est la preuve la plus solide de la reconnaissance internationale du réseau : une décision du Conseil économique et social des Nations unies, pas une simple déclaration du réseau.",
+    "Elle donne aux partenaires, aux fondations et aux administrations un justificatif vérifiable, qu'ils peuvent confronter à la lettre officielle des Nations unies.",
+    "Elle montre que le réseau accepte un contrôle : il doit remettre un rapport d'activité à l'ONU tous les quatre ans, et son statut peut être suspendu en cas de manquement.",
+  ],
+  limites: [
+    "Le statut est accordé à Gedus Networks, Inc., le siège américain du réseau. La section sénégalaise agit au Sénégal dans le cadre de son propre agrément (pièce 1).",
+    "Il n'est ni un financement, ni un label d'agence de l'ONU, ni une garantie de résultats sur le terrain.",
+  ],
 } as const;

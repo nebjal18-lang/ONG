@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import EnteteDePage from '../components/EnteteDePage.astro';
 import Formulaire from '../components/Formulaire.astro';
 import { SITE } from '../data/site';
-import { AGREMENT, STATUT_FISCAL, FINANCEMENT, BUREAU_FONCTIONS, IMMATRICULATION, BANQUE } from '../data/dossier';
+import { AGREMENT, STATUT_FISCAL, FINANCEMENT, BUREAU_FONCTIONS, IMMATRICULATION, BANQUE, ECOSOC } from '../data/dossier';
 const groupes = [...new Set(BUREAU_FONCTIONS.map((b) => b.groupe))];
 ---
 <Base titre="Transparence" description="Arrêté d'agrément du 25 octobre 2023, NINEA 010722660, statut fiscal du siège, gouvernance, financement annoncé, rapports et comptes de GEDUS Networks Sénégal.">
@@ -13,7 +13,7 @@ const groupes = [...new Set(BUREAU_FONCTIONS.map((b) => b.groupe))];
     <div class="sceau" data-stagger>
       <div class="sceau-carte"><span class="ico" aria-hidden="true">🏛️</span><strong>Agréée par l'État</strong><span>Arrêté du Ministère de l'Intérieur, {AGREMENT.date}</span></div>
       <div class="sceau-carte"><span class="ico" aria-hidden="true">🇺🇸</span><strong>Siège reconnu aux États-Unis</strong><span>Organisme exonéré 501(c)(3) depuis le 30 juin 2009</span></div>
-      <div class="sceau-carte"><span class="ico" aria-hidden="true">🌍</span><strong>Réseau de sept pays</strong><span>Accréditation à New York annoncée le 22 janvier 2025</span></div>
+      <div class="sceau-carte"><span class="ico" aria-hidden="true">🌍</span><strong>Reconnu par les Nations unies</strong><span>Statut consultatif spécial ECOSOC (ONU), 10 juin 2025</span></div>
     </div>
   </div></section>
 
@@ -41,6 +41,30 @@ const groupes = [...new Set(BUREAU_FONCTIONS.map((b) => b.groupe))];
 
   <section class="bloc"><div class="wrap">
     <span class="surtitre">Pièce 2</span>
+    <h2>Statut consultatif spécial auprès des Nations unies (ECOSOC)</h2>
+    <p class="chapo">Le {ECOSOC.decision}, le Conseil économique et social des Nations unies a approuvé l'octroi du {ECOSOC.statut} à <strong>{ECOSOC.beneficiaire}</strong>. La lettre officielle du {ECOSOC.lettre} est publiée ci-dessous.</p>
+    <div class="pdf-cadre">
+      <iframe src={ECOSOC.pdf + '#view=FitH'} title="Lettre de l'ONU du 12 juin 2025 : statut consultatif spécial accordé à Gedus Networks, Inc." loading="lazy"></iframe>
+    </div>
+    <p style="margin-top:1rem"><a class="bouton bleu" href={ECOSOC.pdf} target="_blank" rel="noopener">Ouvrir ou télécharger la lettre (PDF, 6 pages) <span aria-hidden="true">↗</span></a></p>
+    <p class="note">Émetteur : {ECOSOC.emetteur}. Lettre en version française.</p>
+    <div class="split" style="margin-top:2.5rem">
+      <div>
+        <h3>Pourquoi ce document est publié</h3>
+        <ul class="indicateurs" data-stagger>{ECOSOC.raisons.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div>
+        <h3>Ce que ce statut permet</h3>
+        <ul class="liste-coches">{ECOSOC.droits.map((x) => <li>{x}</li>)}</ul>
+        <h3 style="margin-top:1.5rem">Ce qu'il ne dit pas</h3>
+        <div class="risques" data-stagger>{ECOSOC.limites.map((x) => <div><p style="margin:0">{x}</p></div>)}</div>
+        <p class="note">Premier rapport quadriennal à remettre à l'ONU : {ECOSOC.premierRapport}.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="bloc sable"><div class="wrap">
+    <span class="surtitre">Pièce 3</span>
     <h2>Immatriculation statistique (NINEA)</h2>
     <div class="split">
       <dl class="lignes def">
@@ -55,12 +79,16 @@ const groupes = [...new Set(BUREAU_FONCTIONS.map((b) => b.groupe))];
         <h3>Activités déclarées</h3>
         <ul class="liste-coches">{IMMATRICULATION.activites.map((a) => <li>{a}</li>)}</ul>
         <p class="note">Le NINEA identifie l'organisation auprès de l'administration sénégalaise (banques, marchés, conventions).</p>
+        <a class="piece-image" href="/images/docs/ninea-2023.jpg" target="_blank" rel="noopener">
+          <img src="/images/docs/ninea-2023.jpg" alt="Attestation d'immatriculation NINEA 010722660 de Global Education US Networks, délivrée à Dakar le 30 octobre 2023 (date de naissance et téléphone masqués)" loading="lazy" width="1300" height="1282" />
+          <span>Voir l'attestation en grand ↗ (données personnelles masquées)</span>
+        </a>
       </div>
     </div>
   </div></section>
 
   <section class="bloc sable"><div class="wrap">
-    <span class="surtitre">Pièce 3</span>
+    <span class="surtitre">Pièce 4</span>
     <h2>Statut fiscal du siège du réseau</h2>
     <div class="split">
       <div>
@@ -75,7 +103,7 @@ const groupes = [...new Set(BUREAU_FONCTIONS.map((b) => b.groupe))];
   </div></section>
 
   <section class="bloc sable"><div class="wrap">
-    <span class="surtitre">Pièce 4</span>
+    <span class="surtitre">Pièce 5</span>
     <h2>Gouvernance et signature</h2>
     <p class="chapo">Les statuts du réseau prévoient une organisation à but non lucratif : aucune partie du bénéfice net ne profite aux administrateurs ni aux dirigeants. En cas de dissolution, les actifs vont à des organismes caritatifs, éducatifs ou scientifiques.</p>
     <div class="split" style="margin-top:2rem">
@@ -99,7 +127,7 @@ const groupes = [...new Set(BUREAU_FONCTIONS.map((b) => b.groupe))];
 
   <section class="bloc"><div class="wrap split">
     <div>
-      <span class="surtitre">Pièce 5</span>
+      <span class="surtitre">Pièce 6</span>
       <h2>Financement annoncé</h2>
       <p>{FINANCEMENT.texte}</p>
       <p class="note">Cet accord décrit un engagement du siège. Les comptes réels et les montants utilisés par projet seront publiés avec les rapports d'activité.</p>
@@ -107,7 +135,7 @@ const groupes = [...new Set(BUREAU_FONCTIONS.map((b) => b.groupe))];
       <p>{BANQUE.texte}</p>
     </div>
     <div>
-      <span class="surtitre">Pièce 6</span>
+      <span class="surtitre">Pièce 7</span>
       <h2>Rapports d'activité et comptes</h2>
       <p>Aucun rapport d'activité ni état financier de la section sénégalaise n'est encore publié sur ce site. Indiquez le projet, l'exercice et le type de pièce souhaités : l'équipe précisera ce qui existe et ce qu'elle peut communiquer.</p>
     </div>

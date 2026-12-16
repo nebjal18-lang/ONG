@@ -16,8 +16,8 @@ export const RESEAU = {
     tel: ['+1 908 285 8620', '+1 908 333 3326'],
   },
   onu: [
-    { date: 'Juin 2009', texte: "Le site du réseau indique une accréditation auprès des Nations unies depuis juin 2009." },
     { date: '22 janvier 2025', texte: "Actualité publiée par le réseau : accréditation de GEDUS Networks auprès des Nations unies à New York." },
+    { date: '10 juin 2025', texte: "Le Conseil économique et social des Nations unies (ECOSOC) approuve le statut consultatif spécial pour Gedus Networks, Inc. La lettre officielle est publiée sur la page Transparence." },
   ],
   objectifs: [
     'Contribuer à améliorer les capacités des citoyens en santé, en éducation et en environnement',
