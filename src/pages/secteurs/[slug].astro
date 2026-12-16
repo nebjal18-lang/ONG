@@ -18,8 +18,8 @@ const prevu = PREVU[s.slug] ?? [];
         <p class="chapo">{s.resume}</p>
         <div class="lignes">{s.domaines.map((d) => <div><h3 style="font-size:1.3rem">{d}</h3></div>)}</div>
         {prevu.length > 0 && (<>
-          <h2 style="margin-top:2.5rem">Activités inscrites au dossier d'agrément</h2>
-          <p class="note" style="margin-top:0">Ces activités figurent au programme présenté à l'État en 2023. Elles sont prévues, pas encore réalisées.</p>
+          <h2 style="margin-top:2.5rem">Nos actions prévues</h2>
+          <p class="note" style="margin-top:0">Programme d'actions présenté à l'État lors de l'agrément de 2023.</p>
           <ul class="prevu" data-stagger>{prevu.map((x) => <li>{x}</li>)}</ul>
         </>)}
         <h2 style="margin-top:2.5rem">Partenaires concernés</h2>
@@ -30,8 +30,8 @@ const prevu = PREVU[s.slug] ?? [];
           <div class="encart" style={`--teinte:${s.tint}`}>
             <span class="etiquette">{p.statut}</span>
             <h3 style="margin-top:.7rem">{p.titre}.</h3>
-            <p><strong>À vérifier</strong><br />{p.besoin}</p>
-            <a class="bouton bleu" href={`/projets/${p.slug}/`}>Examiner la fiche <span aria-hidden="true">↗</span></a>
+            <p><strong>Le besoin</strong><br />{p.besoin}</p>
+            <a class="bouton bleu" href={`/projets/${p.slug}/`}>Voir le projet <span aria-hidden="true">↗</span></a>
           </div>
         ))}
         <div class="encart cadre" style="margin-top:1.2rem">

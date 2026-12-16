@@ -30,18 +30,18 @@ const json = [
       <div>
         <h2>Le dossier en bref</h2>
         <dl class="lignes def">
-          <div><dt>Besoin à vérifier</dt><dd>{p.besoin}</dd></div>
-          <div><dt>Territoire à identifier</dt><dd>{p.territoire}</dd></div>
-          <div><dt>Rôles envisagés</dt><dd>{p.roles}</dd></div>
-          <div><dt>Résultat à mesurer</dt><dd>{p.resultat}</dd></div>
+          <div><dt>Le besoin</dt><dd>{p.besoin}</dd></div>
+          <div><dt>Où</dt><dd>{p.territoire}</dd></div>
+          <div><dt>Qui fait quoi</dt><dd>{p.roles}</dd></div>
+          <div><dt>Ce que nous mesurerons</dt><dd>{p.resultat}</dd></div>
         </dl>
-        <h3 style="margin-top:2.5rem">Points à vérifier avec les acteurs locaux</h3>
+        <h3 style="margin-top:2.5rem">Ce que nous précisons avant de démarrer</h3>
         <ul class="liste-coches">{p.aVerifier.map((x) => <li>{x}</li>)}</ul>
       </div>
       <div>
         <div class="encart cadre collant">
-          <h3>Examiner cette piste avec GEDUS</h3>
-          <p>Le territoire, le budget et le financement restent à préciser avec les acteurs concernés. Cette fiche ne décrit pas un résultat obtenu.</p>
+          <h3>Soutenir ce projet</h3>
+          <p>Vous pouvez contribuer par une compétence, un financement ou du matériel. Le budget et le calendrier sont précisés avec les partenaires et les acteurs locaux.</p>
           <p><a class="bouton bleu" href="/devenir-partenaire/">Proposer une contribution <span aria-hidden="true">↗</span></a></p>
           <p style="margin:0"><a href="/proposer-un-besoin/">Vous connaissez ce terrain ? Écrivez-nous</a></p>
         </div>
@@ -51,7 +51,7 @@ const json = [
 
   <section class="bloc sable">
     <div class="wrap">
-      <span class="surtitre">Déroulé envisagé</span>
+      <span class="surtitre">Comment nous procédons</span>
       <h2>Quatre phases, une décision à chaque étape</h2>
       <ol class="frise" data-stagger>
         {plus.phases.map((f, i) => (
@@ -65,13 +65,13 @@ const json = [
     <div class="wrap split">
       <div>
         <span class="surtitre">Mesurer</span>
-        <h2>Indicateurs proposés</h2>
-        <p>Ces indicateurs sont des propositions de méthode, à valider avec les acteurs locaux avant tout démarrage. Aucune valeur n'est annoncée.</p>
+        <h2>Comment nous mesurerons les résultats</h2>
+        <p>Nous fixons ces indicateurs avec les acteurs locaux avant le démarrage, puis nous publions les résultats ici, avec leurs preuves.</p>
         <ul class="indicateurs" data-stagger>{plus.indicateurs.map((x) => <li>{x}</li>)}</ul>
       </div>
       <div>
-        <span class="surtitre">Garde-fous</span>
-        <h2>Risques et réponses</h2>
+        <span class="surtitre">Nos précautions</span>
+        <h2>Les risques que nous anticipons</h2>
         <div class="risques" data-stagger>
           {plus.risques.map((r) => <div><strong>{r.risque}</strong><p>{r.reponse}</p></div>)}
         </div>
@@ -99,7 +99,7 @@ const json = [
 
   <section class="bloc">
     <div class="wrap">
-      <div class="titre-ligne"><h2>Autres pistes à l'étude</h2><a class="lien-fleche" href="/projets/">Tous les projets →</a></div>
+      <div class="titre-ligne"><h2>Autres projets</h2><a class="lien-fleche" href="/projets/">Tous les projets →</a></div>
       <div class="grille n2" data-stagger>{autres.map((x) => <CarteProjet p={x} />)}</div>
     </div>
   </section>

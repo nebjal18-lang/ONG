@@ -6,14 +6,15 @@ import { PROJETS } from '../../data/projets';
 import { SECTEURS } from '../../data/secteurs';
 const utilises = SECTEURS.filter((s) => PROJETS.some((p) => p.secteur === s.slug));
 ---
-<Base titre="Projets" description="Les projets de GEDUS Networks Sénégal : pistes à étudier, projets en préparation, en cours et terminés.">
-  <EnteteDePage titre="Les projets à l'étude" surtitre="Portefeuille de projets" chapo="Trois propositions à examiner avec les communes. Chaque fiche précise le besoin à vérifier, le rôle des partenaires et le résultat qui permettrait de juger le projet." />
+<Base titre="Projets" description="Les projets de GEDUS Networks Sénégal : santé, éducation, économie locale et environnement. Pour chacun : le besoin, qui fait quoi et comment les résultats seront mesurés.">
+  <EnteteDePage titre="Nos projets" surtitre="Programme d'actions" chapo="Six projets en préparation, construits avec les communes, les écoles, les districts de santé et les coopératives. Chaque fiche présente le besoin, qui fait quoi et comment nous mesurerons les résultats." />
   <section class="bloc" style="padding-top:2rem"><div class="wrap">
     <div class="puces" role="group" aria-label="Filtrer par secteur">
       <button type="button" aria-pressed="true" data-filtre="">Tous les projets</button>
       {utilises.map((s) => <button type="button" aria-pressed="false" data-filtre={s.slug}>{s.court}</button>)}
     </div>
     <div class="grille n3" id="liste-projets">{PROJETS.map((p) => <CarteProjet p={p} />)}</div>
+    <p class="note" style="margin-top:1.5rem">Ces projets font partie du programme présenté à l'État lors de l'agrément de 2023. Leurs résultats seront publiés ici, avec preuves, au fur et à mesure.</p>
   </div></section>
   <section class="bloc nuit"><div class="wrap deux"><div><h2>Un besoin dans une autre commune ?</h2><p>Une école, un groupement ou une mairie peut préparer une proposition à partir de ses observations.</p></div><div style="align-self:center"><a class="bouton" href="/proposer-un-besoin/">Préparer une fiche <span aria-hidden="true">↗</span></a></div></div></section>
 </Base>

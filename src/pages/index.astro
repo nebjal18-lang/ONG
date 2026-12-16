@@ -11,7 +11,7 @@ const DIAPOS = [
   { photo: '/images/photos/hero-pirogues.jpg', alt: 'Pêcheurs préparant leurs filets près de pirogues colorées sur une plage du Sénégal', surtitre: 'Notre mission au Sénégal', avant: 'Construire des projets', accent: 'avec les habitants.', texte: "Avec les collectivités et les partenaires, notre mission est de répondre aux priorités des habitants, de l'accès aux soins aux revenus des familles.", href: '/a-propos/', cta: "Découvrir l'ONG", href2: '/projets/', cta2: 'Explorer les projets' },
   { photo: '/images/photos/sante.jpg', alt: '', surtitre: 'Santé communautaire', avant: 'Des soins plus proches', accent: 'des familles.', texte: "Nutrition des enfants, santé de la mère, formation d'agents de santé communautaires : des activités inscrites à notre programme, à construire avec les districts.", href: '/secteurs/sante/', cta: 'Voir le secteur santé', href2: '/projets/continuite-soins-maternels/', cta2: 'Soins maternels' },
   { photo: '/images/photos/education.jpg', alt: '', surtitre: 'Éducation et formation', avant: 'Des écoles où chaque fille', accent: 'peut apprendre.', texte: "Latrines scolaires, hygiène menstruelle, jardins potagers : des projets pensés avec les directions d'école et les parents.", href: '/projets/latrines-hygiene-menstruelle/', cta: 'Latrines et hygiène', href2: '/secteurs/education-formation/', cta2: "Secteur éducation" },
-  { photo: '/images/photos/economie.jpg', alt: '', surtitre: 'Économie locale', avant: 'Des revenus durables pour', accent: 'les femmes et les jeunes.', texte: "Coopératives villageoises, gestion simplifiée, conservation et vente des produits : des pistes étudiées avec celles et ceux qui produisent.", href: '/projets/entrepreneuriat-femmes-rurales/', cta: 'Entrepreneuriat rural', href2: '/projets/froid-solaire-peche/', cta2: 'Froid solaire et pêche' },
+  { photo: '/images/photos/economie.jpg', alt: '', surtitre: 'Économie locale', avant: 'Des revenus durables pour', accent: 'les femmes et les jeunes.', texte: "Coopératives villageoises, gestion simplifiée, conservation et vente des produits : des projets construits avec celles et ceux qui produisent.", href: '/projets/entrepreneuriat-femmes-rurales/', cta: 'Entrepreneuriat rural', href2: '/projets/froid-solaire-peche/', cta2: 'Froid solaire et pêche' },
   { photo: '/images/photos/durable.jpg', alt: '', surtitre: 'Développement durable', avant: "Protéger la terre", accent: "et l'eau.", texte: "Reboisement, eau potable, restauration d'une mangrove avec ses usagers : l'environnement est le premier capital des communautés.", href: '/projets/restauration-mangrove/', cta: 'La mangrove', href2: '/secteurs/developpement-durable/', cta2: 'Secteur durable' },
   { photo: '/images/photos/droits.jpg', alt: '', surtitre: 'Droits humains et paix', avant: 'Faire entendre chaque voix,', accent: 'cultiver la paix.', texte: "Leadership des femmes, prévention des violences, éducation civique : agir pour que chacun connaisse et exerce ses droits.", href: '/secteurs/droits-humains-paix/', cta: 'Voir le secteur', href2: '/proposer-un-besoin/', cta2: 'Proposer un besoin' },
 ];
@@ -65,7 +65,7 @@ const mangrove = PROJETS.find((p) => p.slug === 'restauration-mangrove')!;
     <div class="wrap">
       <div class="chiffres sombre" data-stagger>
         <div><strong data-compte={SECTEURS.length}>{SECTEURS.length}</strong><span>secteurs d'intervention</span></div>
-        <div><strong data-compte={PROJETS.length}>{PROJETS.length}</strong><span>projets inscrits ou à l'étude</span></div>
+        <div><strong data-compte={PROJETS.length}>{PROJETS.length}</strong><span>projets en préparation</span></div>
         <div><strong data-compte={RESEAU.pays.length}>{RESEAU.pays.length}</strong><span>pays dans le réseau GEDUS</span></div>
         <div><strong data-compte={annees}>{annees}</strong><span>ans d'existence du réseau</span></div>
       </div>
@@ -83,7 +83,7 @@ const mangrove = PROJETS.find((p) => p.slug === 'restauration-mangrove')!;
       <div class="piste">
         <img src={mangrove.photo} alt="Deux personnes plantant de jeunes palétuviers dans une mangrove" loading="lazy" width="579" height="285" />
         <div class="corps">
-          <span class="etiquette">Piste à étudier</span>
+          <span class="etiquette">En préparation</span>
           <h2 style="margin-top:.8rem">Restaurer une mangrove avec ses usagers</h2>
           <p>Comment plusieurs communes pourraient-elles choisir les parcelles à restaurer et suivre la reprise de la végétation ?</p>
           <a class="lien-fleche" href={`/projets/${mangrove.slug}/`}>Ouvrir la fiche projet →</a>
@@ -131,8 +131,8 @@ const mangrove = PROJETS.find((p) => p.slug === 'restauration-mangrove')!;
   </section>
   <section class="bloc">
     <div class="wrap">
-      <div class="titre-ligne"><h2>Des projets à l'étude</h2><a class="lien-fleche" href="/projets/">Tous les projets →</a></div>
-      <p class="chapo" style="margin-bottom:2rem">Ces projets sont inscrits au programme du dossier d'agrément ou étudiés avec les acteurs locaux. Ce ne sont pas encore des réalisations.</p>
+      <div class="titre-ligne"><h2>Nos projets en préparation</h2><a class="lien-fleche" href="/projets/">Tous les projets →</a></div>
+      <p class="chapo" style="margin-bottom:2rem">Six projets, construits avec les habitants et les collectivités, dans nos cinq domaines agréés. Chacun précise le besoin, qui fait quoi et comment nous mesurerons les résultats. Nous les publierons ici au fur et à mesure.</p>
       <div class="grille n3">{PROJETS.map((p) => <CarteProjet p={p} />)}</div>
     </div>
   </section>

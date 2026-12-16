@@ -30,7 +30,7 @@ export const PROJETS_PLUS: Record<string, ProjetPlus> = {
       { risque: "Le coût d'usage dépasse la pratique actuelle", reponse: "Arrêter après la phase de comparaison si les chiffres ne le justifient pas." },
     ],
     questions: [
-      { q: 'Ce projet est-il déjà en cours ?', r: "Non. C'est une piste à étudier. Aucun site, financement ni résultat n'est affirmé." },
+      { q: 'Où en est ce projet ?', r: "Il est en préparation : nous choisissons le site et le groupement avec les transformatrices et la commune, avant de lancer les relevés." },
       { q: 'Qui décide ?', r: "Le groupement de transformatrices fixe les règles du service. GEDUS accompagne, la commune examine le site." },
     ],
   },
@@ -78,7 +78,7 @@ export const PROJETS_PLUS: Record<string, ProjetPlus> = {
       { risque: 'Une surface annoncée sans preuve', reponse: "Ne publier que les parcelles situées sur une carte et photographiées." },
     ],
     questions: [
-      { q: 'Où se situe le site ?', r: "Il reste à identifier avec les communes riveraines. Aucune surface n'est annoncée." },
+      { q: 'Où se situe le site ?', r: "Il est choisi avec les communes riveraines et les usagers, repéré sur une carte, avant tout chantier." },
       { q: 'Comment mesure-t-on le succès ?', r: "Par la reprise de la végétation, relevée aux mêmes points, et non par le nombre de plants distribués." },
     ],
   },
@@ -104,8 +104,8 @@ PROJETS_PLUS['latrines-hygiene-menstruelle'] = {
     { risque: "Un ouvrage sans eau", reponse: "Ne retenir que des écoles qui disposent d'un point d'eau ou financer celui-ci dès le départ." },
   ],
   questions: [
-    { q: 'Ce projet est-il déjà en cours ?', r: "Non. Il est inscrit au programme du dossier d'agrément de 2023, mais aucune école n'est encore retenue." },
-    { q: "Pourquoi l'approche SANMARK ?", r: "Le dossier la cite pour les latrines scolaires et communautaires. Son application reste à confirmer avec l'inspection et les écoles." },
+    { q: 'Où en est ce projet ?', r: "Il est en préparation. Il fait partie du programme présenté à l'État en 2023 ; nous choisissons les premières écoles avec les inspections." },
+    { q: "Pourquoi l'approche SANMARK ?", r: "Le dossier la cite pour les latrines scolaires et communautaires. Son application est précisée avec l'inspection et les écoles." },
   ],
 };
 
@@ -129,7 +129,7 @@ PROJETS_PLUS['jardins-potagers-ecoles'] = {
     { risque: "Les enseignants sont surchargés", reponse: "Limiter le temps demandé et s'appuyer sur un technicien et sur les parents." },
   ],
   questions: [
-    { q: 'Ce projet est-il déjà en cours ?', r: "Non. Il est inscrit au programme du dossier d'agrément. Aucun jardin n'est encore créé." },
+    { q: 'Où en est ce projet ?', r: "Il est en préparation. Il fait partie du programme présenté à l'État en 2023 ; nous choisissons les premières écoles." },
     { q: 'Qui profite des récoltes ?', r: "En priorité les repas de la cantine ; le partage est décidé avec la direction et les parents." },
   ],
 };
@@ -154,7 +154,7 @@ PROJETS_PLUS['entrepreneuriat-femmes-rurales'] = {
     { risque: "Des formations trop théoriques", reponse: "Travailler sur les cahiers et les produits réels de la coopérative." },
   ],
   questions: [
-    { q: 'Ce projet est-il déjà en cours ?', r: "Non. Il est inscrit au programme du dossier d'agrément. Les coopératives restent à identifier." },
+    { q: 'Où en est ce projet ?', r: "Il est en préparation. Il fait partie du programme présenté à l'État en 2023 ; nous choisissons les coopératives avec les femmes concernées." },
     { q: 'Qui finance ?', r: "Le financement n'est pas arrêté. Il serait examiné avec des partenaires au vu d'un plan d'activité." },
   ],
 };
