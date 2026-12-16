@@ -111,7 +111,7 @@ export const IMMATRICULATION = {
 
 export const BANQUE = {
   texte:
-    "Un compte bancaire est ouvert au nom de GEDUS NETWORKS auprès d'Al Rahma Microfinance Islamique, à Dakar. Les coordonnées bancaires ne sont pas publiées sur ce site : elles sont remises sur demande, après vérification de l'identité du demandeur, pour éviter les fraudes.",
+    "GEDUS NETWORKS dispose de deux comptes bancaires à Dakar : l'un auprès d'Al Rahma Microfinance Islamique, l'autre auprès de Coris Bank. Les coordonnées bancaires ne sont pas publiées sur ce site : elles sont remises sur demande, après vérification de l'identité du demandeur, pour éviter les fraudes.",
 } as const;
 
 export const ECOSOC = {
