@@ -1,4 +1,12 @@
 ---
+const ALTS: Record<string, string> = {
+  'froid-solaire-peche': 'Techniciens installant un panneau solaire et son électronique',
+  'continuite-soins-maternels': 'Une infirmière échange avec une patiente dans un centre de santé',
+  'restauration-mangrove': 'Deux personnes plantent de jeunes palétuviers dans une mangrove',
+  'latrines-hygiene-menstruelle': 'Réunion d\'habitants et de responsables à l\'ombre d\'un arbre',
+  'jardins-potagers-ecoles': 'Mains plantant de jeunes pousses dans un potager',
+  'entrepreneuriat-femmes-rurales': 'Une femme prépare du poisson au bord de la mer',
+};
 import Base from '../../layouts/Base.astro';
 import EnteteDePage from '../../components/EnteteDePage.astro';
 import CarteProjet from '../../components/CarteProjet.astro';
@@ -21,7 +29,7 @@ const json = [
 ];
 ---
 <Base titre={p.titre} description={p.resume} json={json}>
-  <EnteteDePage titre={p.titre} surtitre={sec.titre} fil={[{ label: 'Projets', href: '/projets/' }]} photo={p.photo} alt="" teinte={sec.tint}>
+  <EnteteDePage titre={p.titre} surtitre={sec.titre} fil={[{ label: 'Projets', href: '/projets/' }]} photo={p.photo} alt={ALTS[p.slug] || ""} teinte={sec.tint}>
     <span class="etiquette" style="margin-top:.5rem">{p.statut}</span>
   </EnteteDePage>
 
