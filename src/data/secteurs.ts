@@ -19,7 +19,7 @@ export const SECTEURS: Secteur[] = [
     accroche: 'Pouvoir rejoindre le bon service de santé à temps.',
     resume:
       "Soins de proximité, santé maternelle et infantile, prévention et formation des soignants, avec les districts sanitaires.",
-    photo: '/images/photos/sante.jpg',
+    photo: '/images/photos/sante-zoom.jpg',
     tint: '#E3EEF6',
     domaines: [
       'Soins de proximité et prévention',
@@ -38,7 +38,7 @@ export const SECTEURS: Secteur[] = [
     accroche: "Aider chaque enfant et chaque jeune à apprendre et à trouver sa voie.",
     resume:
       "Scolarisation, alphabétisation et apprentissage d'un métier, avec les écoles, les communes et les familles.",
-    photo: '/images/photos/education.jpg',
+    photo: '/images/photos/journal-note.jpg',
     tint: '#F8E9D2',
     domaines: [
       'Scolarisation des enfants hors école et suivi des réinscriptions',
@@ -57,7 +57,7 @@ export const SECTEURS: Secteur[] = [
     accroche: 'Permettre à chacun de faire entendre sa voix.',
     resume:
       "État civil, protection de l'enfance, droits des femmes, participation citoyenne et dialogue local.",
-    photo: '/images/photos/droits.jpg',
+    photo: '/images/photos/a-propos.jpg',
     tint: '#F2E4E1',
     domaines: [
       "Protection de l'enfance et justice juvénile",
@@ -76,7 +76,7 @@ export const SECTEURS: Secteur[] = [
     accroche: 'Protéger le littoral, la terre et l’eau avec ceux qui en vivent.',
     resume:
       "Eau, assainissement, déchets, biodiversité, restauration des terres et climat, avec les usagers des sites.",
-    photo: '/images/photos/durable.jpg',
+    photo: '/images/photos/hero-pirogues.jpg',
     tint: '#E1EBDD',
     domaines: [
       'Restauration de mangroves et de terres menacées par l’érosion',
@@ -95,7 +95,7 @@ export const SECTEURS: Secteur[] = [
     accroche: 'Faire progresser les revenus des familles, de la pêche aux coopératives.',
     resume:
       "Emploi des jeunes, revenus des femmes, agriculture, élevage, transformation et pêche.",
-    photo: '/images/photos/economie.jpg',
+    photo: '/images/photos/economie-zoom.jpg',
     tint: '#DFE9F0',
     domaines: [
       'Revenus des femmes, notamment dans la transformation du poisson',

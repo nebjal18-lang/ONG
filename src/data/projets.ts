@@ -24,7 +24,7 @@ export const PROJETS: Projet[] = [
     court: 'Froid solaire pour la pêche',
     secteur: 'developpement-economique-social',
     statut: 'En préparation',
-    photo: '/images/photos/froid-solaire.jpg',
+    photo: '/images/photos/education.jpg',
     resume: 'Un service de conservation du poisson, partagé avec les transformatrices et alimenté à l\'énergie solaire.',
     besoin:
       "Entre le débarquement et la vente, combien de poisson est perdu ou cédé à bas prix faute de froid ? Un relevé des volumes et des coûts permettrait de comparer la glace, le transport et une chambre froide partagée.",
@@ -93,7 +93,7 @@ export const PROJETS: Projet[] = [
     court: 'Latrines scolaires et hygiène menstruelle',
     secteur: 'education-formation',
     statut: 'En préparation',
-    photo: '/images/photos/education.jpg',
+    photo: '/images/photos/droits.jpg',
     resume: "Équiper des écoles en latrines et sensibiliser les jeunes filles à la gestion de l'hygiène menstruelle.",
     besoin:
       "Sans latrines propres et séparées, des filles manquent des jours de classe. Le dossier d'agrément inscrit des latrines scolaires et communautaires (approche SANMARK) et la sensibilisation des jeunes filles. Un état des lieux est fait avec chaque école concernée.",
@@ -117,7 +117,7 @@ export const PROJETS: Projet[] = [
     court: 'Jardins potagers scolaires',
     secteur: 'sante',
     statut: 'En préparation',
-    photo: '/images/photos/durable.jpg',
+    photo: '/images/photos/jardins.jpg',
     resume: "Diversifier les repas des cantines grâce à des jardins cultivés avec les élèves.",
     besoin:
       "Le dossier d'agrément prévoit de créer des jardins potagers dans des écoles primaires pour diversifier l'alimentation des cantines et éduquer à la nutrition. Il faut vérifier quelles écoles ont de l'eau, de la terre et une cantine.",
